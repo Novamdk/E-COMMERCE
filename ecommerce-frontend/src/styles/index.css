@@ -318,3 +318,89 @@
     background-position: 0 0;
   }
 }
+
+/* ------------------------------------------------------------------ *
+ * Color previews (Dec 2026), for John to compare. Off unless the URL
+ * carries ?look=green or ?look=amber (RootLayout sets <html data-look>).
+ * Colors only: Playfair headings and layout stay the same. Delete this
+ * block and applyLookFromUrl in RootLayout once a palette is chosen.
+ * ------------------------------------------------------------------ */
+
+/* Green + gold: the Nov 12 style guide (camellia green, champagne gold). */
+[data-look='green'] {
+  --color-brand-50: #eef3ef;
+  --color-brand-100: #dce6df;
+  --color-brand-200: #bccfc2;
+  --color-brand-300: #93b09d;
+  --color-brand-400: #6a8e77;
+  --color-brand-500: #4a6f58;
+  --color-brand-600: #355543;
+  --color-brand-700: #26392f;
+  --color-brand-800: #1e2e26;
+  --color-brand-900: #17231d;
+  --color-gold-50: #faf5ec;
+  --color-gold-100: #f2e6cf;
+  --color-gold-300: #dcc39a;
+  --color-gold-400: #c9a774;
+  --color-gold-500: #b08a4f;
+  --color-gold-600: #967240;
+  --color-gold-700: #7a5c33;
+  --color-holiday-50: #eef3ef;
+  --color-holiday-100: #dce6df;
+  --color-holiday-500: #355543;
+  --color-holiday-600: #26392f;
+  --color-holiday-700: #1e2e26;
+  --color-holiday-800: #17231d;
+  --color-surface: #fbfaf7;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #f2ede5;
+  --color-surface-inverse: #1f2a24;
+  --color-surface-brand: #e8efe9;
+  --color-border: #e4ded3;
+  --color-border-strong: #cfc8bb;
+  --color-content: #1f2420;
+  --color-content-muted: #5a5f58;
+  --color-content-subtle: #7e827b;
+  --color-content-inverse: #fbfaf7;
+  --color-focus: #26392f;
+}
+
+/* Argan amber: the emails' palette (cream, amber, espresso), taken from the
+   amber label on SK's argan oil bottles. */
+[data-look='amber'] {
+  --color-brand-50: #f8efe4;
+  --color-brand-100: #efe2cf;
+  --color-brand-200: #e0cbad;
+  --color-brand-300: #c9a882;
+  --color-brand-400: #9c7a58;
+  --color-brand-500: #6b4f37;
+  --color-brand-600: #4a3a2e;
+  --color-brand-700: #3a2a1d;
+  --color-brand-800: #2a1d14;
+  --color-brand-900: #1f150e;
+  --color-gold-50: #faf1e6;
+  --color-gold-100: #f3e0c8;
+  --color-gold-300: #dcae7a;
+  --color-gold-400: #c4864a;
+  --color-gold-500: #a8652a;
+  --color-gold-600: #8f5322;
+  --color-gold-700: #74421b;
+  --color-holiday-50: #faf1e6;
+  --color-holiday-100: #f3e0c8;
+  --color-holiday-500: #a8652a;
+  --color-holiday-600: #a8652a;
+  --color-holiday-700: #8f5322;
+  --color-holiday-800: #74421b;
+  --color-surface: #fbf6ee;
+  --color-surface-raised: #fffcf7;
+  --color-surface-sunken: #f5ebdd;
+  --color-surface-inverse: #2a1d14;
+  --color-surface-brand: #efe2cf;
+  --color-border: #e9dcc8;
+  --color-border-strong: #d6c3a8;
+  --color-content: #2a1d14;
+  --color-content-muted: #6b4f37;
+  --color-content-subtle: #86735f;
+  --color-content-inverse: #fbf6ee;
+  --color-focus: #2a1d14;
+}
