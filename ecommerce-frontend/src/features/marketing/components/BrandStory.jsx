@@ -16,7 +16,7 @@ export function BrandStory() {
 
   return (
     <section aria-labelledby="brand-story-heading" className="bg-surface">
-      <Container width="wide" className="py-16 lg:py-24">
+      <Container width="wide" className="pt-2 pb-16 lg:pt-4 lg:pb-24">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <Image
             name="about-hero"
