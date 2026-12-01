@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
-/** SK palette: champagne, gold, camellia greens, cream and argan. */
-const COLOURS = ['#e6d3ae', '#c9a774', '#b08a4f', '#26392f', '#4a6f58', '#fbfaf7', '#8a4a22'];
+/** SK palette: argan amber, gold, espresso, sand and cream. */
+const COLOURS = ['#e0cbad', '#dcae7a', '#c9a774', '#a8652a', '#8f5322', '#2a1d14', '#fbf6ee'];
 const PIECES = 140;
 const DURATION_MS = 2400;
 const GRAVITY = 0.32;

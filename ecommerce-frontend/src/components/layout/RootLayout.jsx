@@ -11,26 +11,6 @@ import { Footer } from './Footer';
 import { Header } from './Header';
 import { RouteFallback } from './RouteFallback';
 
-const LOOKS = ['green', 'amber'];
-const LOOK_KEY = 'sk-look-preview';
-
-/** Reads ?look= and sets <html data-look>, remembering it for the visit. */
-function applyLookFromUrl(search) {
-  const requested = new URLSearchParams(search).get('look');
-  let look;
-  try {
-    if (requested) {
-      if (LOOKS.includes(requested)) sessionStorage.setItem(LOOK_KEY, requested);
-      else sessionStorage.removeItem(LOOK_KEY);
-    }
-    look = sessionStorage.getItem(LOOK_KEY);
-  } catch {
-    look = LOOKS.includes(requested) ? requested : null;
-  }
-  if (look) document.documentElement.dataset.look = look;
-  else delete document.documentElement.dataset.look;
-}
-
 /**
  * Chrome that persists across every route.
  *
@@ -41,12 +21,6 @@ function applyLookFromUrl(search) {
 export function RootLayout() {
   const { pathname, search } = useLocation();
   useScrollToTopOnNavigate();
-
-  // Color previews for review: ?look=green or ?look=amber recolors the whole
-  // site (kept for the visit), ?look=default goes back. No param, no change.
-  useEffect(() => {
-    applyLookFromUrl(search);
-  }, [search]);
 
   // Ad platforms count page views by route, since the app never reloads.
   useEffect(() => {

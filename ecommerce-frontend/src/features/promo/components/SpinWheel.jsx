@@ -10,23 +10,23 @@ const SLICE = 360 / SPIN_WHEEL.SEGMENTS.length;
 const TICKS = 48;
 
 /**
- * SK palette from the style guide: camellia greens, cream and champagne, with
+ * SK argan amber palette (same as the emails): espresso, walnut, amber, sand and cream, with
  * the gold gradient kept for the winning slice. Light and dark slices
  * alternate so every prize label has strong contrast. Literal colours on
  * purpose: the pop-up sits outside any page theme, and this is artwork.
  */
-const DARK_INK = '#1f2420';
-const LIGHT_INK = '#fbfaf7';
-const RIM_BASE = '#1f2a24';
+const DARK_INK = '#2a1d14';
+const LIGHT_INK = '#fbf6ee';
+const RIM_BASE = '#2a1d14';
 const SEGMENT_COLOURS = [
-  { fill: '#f2ede5', ink: DARK_INK }, // silk cream
-  { fill: '#26392f', ink: LIGHT_INK }, // camellia green
-  { fill: '#e6d3ae', ink: DARK_INK }, // champagne
-  { fill: '#4a6f58', ink: LIGHT_INK }, // sage
+  { fill: '#f5ebdd', ink: DARK_INK }, // cream
+  { fill: '#2a1d14', ink: LIGHT_INK }, // espresso
+  { fill: '#e0cbad', ink: DARK_INK }, // sand
+  { fill: '#8f5322', ink: LIGHT_INK }, // deep amber
   { fill: 'url(#spin-wheel-gold)', ink: DARK_INK }, // gold, the winning slice
-  { fill: '#355543', ink: LIGHT_INK }, // forest
-  { fill: '#fbfaf7', ink: DARK_INK }, // pearl
-  { fill: '#1e2e26', ink: LIGHT_INK }, // deep camellia
+  { fill: '#6b4f37', ink: LIGHT_INK }, // walnut
+  { fill: '#fbf6ee', ink: DARK_INK }, // pearl
+  { fill: '#4a3a2e', ink: LIGHT_INK }, // dark walnut
 ];
 
 /** @param {number} angleDeg clockwise from 12 o'clock */
