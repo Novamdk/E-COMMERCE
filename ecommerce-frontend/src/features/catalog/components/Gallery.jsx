@@ -24,7 +24,7 @@ export function Gallery({ images, title }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   if (images.length === 0) {
-    return <Image name={undefined} alt={title} ratio="aspect-square" />;
+    return <Image name={undefined} alt={title} ratio="aspect-square" className="rounded-panel" />;
   }
 
   const safeIndex = Math.min(activeIndex, images.length - 1);
@@ -57,9 +57,9 @@ export function Gallery({ images, title }) {
                 aria-label={t('product.showImage', { index: index + 1, total: images.length })}
                 onClick={() => setActiveIndex(index)}
                 className={cn(
-                  'w-16 shrink-0 overflow-hidden border transition-colors lg:w-full',
+                  'rounded-card w-16 shrink-0 overflow-hidden border transition-colors lg:w-full',
                   index === safeIndex
-                    ? 'border-content'
+                    ? 'border-brand-700'
                     : 'border-transparent opacity-70 hover:opacity-100',
                 )}
               >
@@ -84,7 +84,7 @@ export function Gallery({ images, title }) {
         sizes="(min-width: 1024px) 50vw, 100vw"
         ratio="aspect-square"
         priority
-        className="flex-1"
+        className="rounded-panel flex-1"
       />
     </div>
   );

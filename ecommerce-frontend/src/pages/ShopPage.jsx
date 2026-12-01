@@ -32,6 +32,7 @@ export default function ShopPage() {
   return (
     <PageShell>
       <PageHeader
+        eyebrow="SK Envision"
         title={activeCategory?.name ?? 'All products'}
         description={
           activeCategory?.description ??

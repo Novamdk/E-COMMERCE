@@ -39,7 +39,7 @@ export function ProductGrid({
   hasPriorityImages = false,
 }) {
   const { t } = useT();
-  const className = cn('grid gap-1', COLUMNS[columns] ?? COLUMNS[3]);
+  const className = cn('grid gap-3', COLUMNS[columns] ?? COLUMNS[3]);
 
   if (isLoading) {
     return (
@@ -61,11 +61,7 @@ export function ProductGrid({
     >
       {products.map((product, index) => (
         <m.li key={product.id} variants={TILE_MOTION} className="h-full">
-          <ProductCard
-            product={product}
-            isPriority={hasPriorityImages && index < PRIORITY_COUNT}
-            isFlush
-          />
+          <ProductCard product={product} isPriority={hasPriorityImages && index < PRIORITY_COUNT} />
         </m.li>
       ))}
     </m.ul>

@@ -8,11 +8,12 @@ import { cn } from '@/lib/cn';
  *
  * @param {object} props
  * @param {string} props.title
+ * @param {string} [props.eyebrow] small amber line above the title
  * @param {string} [props.description]
  * @param {{label: string, to?: string}[]} [props.breadcrumbs]
  * @param {import('react').ReactNode} [props.actions]
  */
-export function PageHeader({ title, description, breadcrumbs, actions, className }) {
+export function PageHeader({ title, eyebrow, description, breadcrumbs, actions, className }) {
   return (
     <header className={cn('flex flex-col gap-5', className)}>
       {breadcrumbs?.length > 0 && (
@@ -38,6 +39,11 @@ export function PageHeader({ title, description, breadcrumbs, actions, className
 
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div className="max-w-2xl space-y-3">
+          {eyebrow && (
+            <p className="text-gold-600 text-[0.6875rem] font-semibold tracking-[0.18em] uppercase">
+              {eyebrow}
+            </p>
+          )}
           <h1 className="font-display text-display-sm sm:text-display">{title}</h1>
           {description && <p className="text-content-muted">{description}</p>}
         </div>

@@ -22,7 +22,7 @@ import NotFoundPage from './NotFoundPage';
 /** The offer tile drops in after this many products: the first row on desktop. */
 const PROMO_AFTER = 4;
 
-const GRID = 'grid grid-cols-2 gap-1 md:grid-cols-3 xl:grid-cols-4';
+const GRID = 'grid grid-cols-2 gap-3 px-4 sm:px-6 md:grid-cols-3 lg:px-10 xl:grid-cols-4';
 
 /**
  * A curated collection, edge to edge: a short header, then a flush grid with
@@ -60,7 +60,7 @@ export default function CollectionPage() {
     <>
       <Container width="wide" className="pt-8 pb-8 lg:pt-12">
         <nav aria-label={t('collection.breadcrumb')}>
-          <ol className="text-content-muted flex gap-2 text-xs">
+          <ol className="text-content-subtle flex gap-2 text-sm">
             <li>
               <Link to={ROUTES.HOME} className="hover:text-content">
                 {t('collection.home')}
@@ -75,6 +75,9 @@ export default function CollectionPage() {
 
         <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
           <div>
+            <p className="text-gold-600 mb-3 text-[0.6875rem] font-semibold tracking-[0.18em] uppercase">
+              SK Envision
+            </p>
             <h1 className="font-display text-display sm:text-display-lg">{t(collection.title)}</h1>
             {!loading && (
               <p className="text-content-muted mt-2 text-sm">
@@ -111,7 +114,7 @@ export default function CollectionPage() {
           ))}
         </div>
       ) : (
-        <ul className={`${GRID} list-none pb-1`}>
+        <ul className={`${GRID} list-none pb-16 lg:pb-24`}>
           {products.map((product, index) => (
             <CollectionTile
               key={product.id}
@@ -130,7 +133,7 @@ function CollectionTile({ product, index, showPromo }) {
   return (
     <>
       <li className="h-full">
-        <ProductCard product={product} isPriority={index < PROMO_AFTER} isFlush />
+        <ProductCard product={product} isPriority={index < PROMO_AFTER} />
       </li>
       {showPromo && <PromoTile />}
     </>
@@ -144,7 +147,7 @@ function PromoTile() {
     <li className="col-span-2">
       <Link
         to={WELCOME_OFFER_PATH}
-        className="bg-holiday-600 text-content-inverse flex h-full min-h-64 flex-col justify-center p-8 sm:p-12"
+        className="bg-holiday-600 text-content-inverse rounded-panel flex h-full min-h-64 flex-col justify-center p-8 sm:p-12"
       >
         <span className="text-[0.6875rem] font-semibold tracking-[0.18em] uppercase opacity-80">
           {t('home.hero.eyebrow')}

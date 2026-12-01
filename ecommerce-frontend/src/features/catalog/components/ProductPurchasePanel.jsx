@@ -51,8 +51,13 @@ export function ProductPurchasePanel({ product }) {
       <ProductBreadcrumbs product={product} />
 
       <div className="space-y-2">
+        {product.subtitle && (
+          <p className="text-gold-600 text-[0.6875rem] font-semibold tracking-[0.18em] uppercase">
+            {product.subtitle}
+          </p>
+        )}
         <div className="flex items-start justify-between gap-4">
-          <h1 className="text-xl font-semibold tracking-[0.06em] uppercase sm:text-2xl">
+          <h1 className="font-display text-display-sm sm:text-display leading-tight">
             {product.title}
           </h1>
           <WishlistToggle product={product} size="md" hasSurface={false} />
@@ -63,7 +68,7 @@ export function ProductPurchasePanel({ product }) {
       </div>
 
       <p className="flex items-baseline gap-2">
-        <span className="text-xl font-semibold">{formatCurrency(product.price)}</span>
+        <span className="text-2xl font-semibold">{formatCurrency(product.price)}</span>
         {product.compareAtPrice && (
           <span className="text-content-subtle text-sm">
             {t('product.value', { price: formatCurrency(product.compareAtPrice) })}
@@ -121,7 +126,7 @@ export function ProductPurchasePanel({ product }) {
         </Button>
       </div>
 
-      <div className="text-content-muted space-y-1.5 text-xs">
+      <div className="bg-surface-sunken text-content-muted rounded-card space-y-1.5 px-4 py-3 text-xs">
         <p className="flex items-center gap-2">
           <FiTruck aria-hidden="true" className="size-4 shrink-0" />
           {t('announcements.freeShipping', {
@@ -143,19 +148,16 @@ export function ProductPurchasePanel({ product }) {
 
       {product.benefits?.length > 0 && (
         <section aria-labelledby="benefits-heading" className="pt-2">
-          <h2
-            id="benefits-heading"
-            className="text-[0.6875rem] font-bold tracking-[0.14em] uppercase"
-          >
+          <h2 id="benefits-heading" className="font-display text-xl">
             {t('product.keyBenefits')}
           </h2>
           <ul className="mt-3 space-y-1.5">
             {product.benefits.map((benefit) => (
               <li
                 key={benefit}
-                className="bg-surface-sunken flex items-center gap-3 px-4 py-2.5 text-sm"
+                className="bg-surface-brand rounded-card flex items-center gap-3 px-4 py-3 text-sm"
               >
-                <FiCheck aria-hidden="true" className="size-4 shrink-0" />
+                <FiCheck aria-hidden="true" className="text-gold-600 size-4 shrink-0" />
                 {benefit}
               </li>
             ))}
