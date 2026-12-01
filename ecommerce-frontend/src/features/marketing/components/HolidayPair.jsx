@@ -39,9 +39,16 @@ export function HolidayPair({ maxSavings }) {
   ];
 
   return (
-    <section aria-label={t('home.holiday.label')} className="grid gap-1 md:grid-cols-2">
+    <section
+      aria-label={t('home.holiday.label')}
+      className="grid gap-3 px-4 sm:px-6 md:grid-cols-2 lg:px-10"
+    >
       {tiles.map((tile) => (
-        <Link key={tile.key} to={tile.to} className="group relative block overflow-hidden">
+        <Link
+          key={tile.key}
+          to={tile.to}
+          className="group rounded-panel relative block overflow-hidden"
+        >
           <Image
             name={tile.image}
             alt=""

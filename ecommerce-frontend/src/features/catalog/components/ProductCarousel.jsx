@@ -6,7 +6,7 @@ import { ProductCard } from './ProductCard';
 import { ProductCardSkeleton } from './ProductCardSkeleton';
 
 /** Width of one tile at each breakpoint: ~1.3 visible on phones, 4 on desktop, 4px gutters. */
-const TILE_WIDTH = 'w-[78%] sm:w-[45%] md:w-[32%] xl:w-[calc((100%-0.75rem)/4)]';
+const TILE_WIDTH = 'w-[78%] sm:w-[45%] md:w-[32%] xl:w-[calc((100%-2.25rem)/4)]';
 
 const ARROW_CLASS =
   'grid size-11 place-items-center rounded-full border border-content/20 bg-surface-raised ' +
@@ -53,7 +53,7 @@ export function ProductCarousel({ products, isLoading = false, label }) {
       <ul
         ref={trackRef}
         onScroll={measure}
-        className="flex snap-x snap-mandatory [scrollbar-width:none] gap-1 overflow-x-auto [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto [&::-webkit-scrollbar]:hidden"
       >
         {isLoading
           ? Array.from({ length: 4 }, (_, i) => (
@@ -68,7 +68,7 @@ export function ProductCarousel({ products, isLoading = false, label }) {
                 aria-label={t('product.slide', { index: index + 1, total: products.length })}
                 className={cn('shrink-0 snap-start', TILE_WIDTH)}
               >
-                <ProductCard product={product} isFlush />
+                <ProductCard product={product} />
               </li>
             ))}
       </ul>

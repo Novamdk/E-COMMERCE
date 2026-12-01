@@ -8,14 +8,14 @@ const INGREDIENTS = ['argan', 'collagen', 'protein', 'botanicals'];
 
 /**
  * Home page brand band (Dec 2026 redesign): the argan still life beside the
- * mission line and the four key ingredients, on the warm sunken surface.
+ * mission line and the four key ingredients, on the page surface.
  * Copy is shared with the About page, so the two never disagree.
  */
 export function BrandStory() {
   const { t } = useT();
 
   return (
-    <section aria-labelledby="brand-story-heading" className="bg-surface-sunken">
+    <section aria-labelledby="brand-story-heading" className="bg-surface">
       <Container width="wide" className="py-16 lg:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <Image

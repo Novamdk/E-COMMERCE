@@ -13,7 +13,7 @@ const TILES = [
 
 const TILE_SIZES = '(min-width: 1024px) 25vw, 50vw';
 
-/** Edge-to-edge row of tall tiles with a pill label, like a shop window. */
+/** Row of tall, softly rounded tiles with a pill label, like a shop window. */
 export function ShopByCategory() {
   const { t } = useT();
 
@@ -31,10 +31,13 @@ export function ShopByCategory() {
         </Link>
       </div>
 
-      <ul className="grid grid-cols-2 gap-1 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-3 px-4 sm:px-6 lg:grid-cols-4 lg:px-10">
         {TILES.map((tile) => (
           <li key={tile.slug}>
-            <Link to={collectionPath(tile.slug)} className="group relative block overflow-hidden">
+            <Link
+              to={collectionPath(tile.slug)}
+              className="group rounded-panel relative block overflow-hidden"
+            >
               <Image
                 name={tile.image}
                 alt=""
