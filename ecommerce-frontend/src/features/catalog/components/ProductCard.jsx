@@ -136,10 +136,10 @@ export function ProductCard({ product, isPriority = false, isFlush = false }) {
       </Link>
 
       <div className="mt-5 flex flex-1 flex-col gap-1.5">
-        <p className="text-content-muted line-clamp-1 text-[0.6875rem] tracking-[0.08em] uppercase">
+        <p className="text-gold-600 line-clamp-1 text-[0.6875rem] font-semibold tracking-[0.14em] uppercase">
           {product.subtitle}
         </p>
-        <h3 className="text-[0.8125rem] leading-snug font-semibold tracking-[0.08em] uppercase">
+        <h3 className="font-display text-[1.0625rem] leading-snug font-medium sm:text-lg">
           {/* Stretched link: the whole tile is clickable, with one accessible name. */}
           <Link to={href} className="after:absolute after:inset-0 after:content-['']">
             {product.title}

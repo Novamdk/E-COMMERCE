@@ -5,6 +5,7 @@ import { organizationLd, websiteLd } from '@/lib/seo';
 import { getProducts, getSiteContent } from '@/services/productService';
 import {
   BenefitsStrip,
+  BrandStory,
   FeaturedProducts,
   Hero,
   HolidayPair,
@@ -110,6 +111,7 @@ export default function HomePage() {
         onRetry={products.refetch}
       />
 
+      <BrandStory />
       <QuizTeaser />
       <HolidayPair maxSavings={maxSetSavings} />
       <ShopTheLook products={products.data ?? []} />

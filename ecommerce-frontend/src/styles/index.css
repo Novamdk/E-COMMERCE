@@ -91,9 +91,11 @@
 
   /* Radius + depth: one consistent scale, used everywhere. */
   /* Tight radii read as editorial and premium; pills read as playful. */
-  --radius-field: 0.125rem;
-  --radius-card: 0.25rem;
-  --radius-panel: 0.375rem;
+  /* SK's own shape (Dec 2026 redesign): pill buttons and fields, softly
+     rounded tiles, instead of the square Olaplex-style corners. */
+  --radius-field: 9999px;
+  --radius-card: 0.75rem;
+  --radius-panel: 1rem;
 
   --shadow-raised: 0 1px 2px oklch(0.184 0.006 85 / 0.05);
   --shadow-card:
