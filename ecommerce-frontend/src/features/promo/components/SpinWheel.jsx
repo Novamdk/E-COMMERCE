@@ -15,18 +15,18 @@ const TICKS = 48;
  * alternate so every prize label has strong contrast. Literal colours on
  * purpose: the pop-up sits outside any page theme, and this is artwork.
  */
-const DARK_INK = '#2a1d14';
-const LIGHT_INK = '#fbf6ee';
-const RIM_BASE = '#2a1d14';
+const DARK_INK = '#111111';
+const LIGHT_INK = '#ffffff';
+const RIM_BASE = '#111111';
 const SEGMENT_COLOURS = [
-  { fill: '#f5ebdd', ink: DARK_INK }, // cream
-  { fill: '#2a1d14', ink: LIGHT_INK }, // espresso
-  { fill: '#e0cbad', ink: DARK_INK }, // sand
-  { fill: '#8f5322', ink: LIGHT_INK }, // deep amber
+  { fill: '#f6ece7', ink: DARK_INK }, // blush
+  { fill: '#111111', ink: LIGHT_INK }, // black
+  { fill: '#ddb59c', ink: DARK_INK }, // sand
+  { fill: '#c89374', ink: DARK_INK }, // tan
   { fill: 'url(#spin-wheel-gold)', ink: DARK_INK }, // gold, the winning slice
-  { fill: '#6b4f37', ink: LIGHT_INK }, // walnut
-  { fill: '#fbf6ee', ink: DARK_INK }, // pearl
-  { fill: '#4a3a2e', ink: LIGHT_INK }, // dark walnut
+  { fill: '#474747', ink: LIGHT_INK }, // charcoal
+  { fill: '#ffffff', ink: DARK_INK }, // white
+  { fill: '#8a5a45', ink: LIGHT_INK }, // deep tan
 ];
 
 /** @param {number} angleDeg clockwise from 12 o'clock */

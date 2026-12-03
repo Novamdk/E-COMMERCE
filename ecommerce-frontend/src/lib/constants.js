@@ -22,6 +22,7 @@ export const ROUTES = {
   SIGN_UP: '/sign-up',
   ABOUT: '/about',
   CONTACT: '/contact',
+  AFFILIATE: '/affiliate',
   COLLECTION: '/collections/:slug',
   QUIZ: '/quiz/:quizId',
   GIFT_GUIDE: '/gift-guide',

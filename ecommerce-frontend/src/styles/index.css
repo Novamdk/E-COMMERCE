@@ -10,52 +10,56 @@
  * than touching component code. Nothing below hardcodes a palette colour.
  * ------------------------------------------------------------------ */
 @theme {
+  /* CLASSIC VERSION (branch claude/project-thread-aqi222): the current
+     skenvisiontime.com look, polished. White pages, black type and buttons,
+     the soft blush card ground and the tan accent (#c89374) from today's
+     site. The ramp names are kept so no component has to change. */
   /* Espresso -- the brand ramp. Argan amber palette (John's pick, Dec 1
      2026, same as the emails): deep warm brown for type and buttons, so the
      storefront reads quiet and premium and the products carry the colour. */
-  --color-brand-50: #f8efe4;
-  --color-brand-100: #efe2cf;
-  --color-brand-200: #e0cbad;
-  --color-brand-300: #c9a882;
-  --color-brand-400: #9c7a58;
-  --color-brand-500: #6b4f37;
-  --color-brand-600: #4a3a2e;
-  --color-brand-700: #3a2a1d;
-  --color-brand-800: #2a1d14;
-  --color-brand-900: #1f150e;
+  --color-brand-50: #f7f7f7;
+  --color-brand-100: #ededed;
+  --color-brand-200: #d9d9d9;
+  --color-brand-300: #bdbdbd;
+  --color-brand-400: #8a8a8a;
+  --color-brand-500: #5c5c5c;
+  --color-brand-600: #2e2e2e;
+  --color-brand-700: #141414;
+  --color-brand-800: #000000;
+  --color-brand-900: #000000;
 
   /* Warm neutral -- type, borders, surfaces (nudged toward the amber browns). */
-  --color-ink-50: oklch(0.985 0.0103 65);
-  --color-ink-100: oklch(0.966 0.013 65);
-  --color-ink-200: oklch(0.924 0.0157 65);
-  --color-ink-300: oklch(0.863 0.0175 65);
-  --color-ink-400: oklch(0.706 0.0193 65);
-  --color-ink-500: oklch(0.561 0.0202 65);
-  --color-ink-600: oklch(0.451 0.0202 65);
-  --color-ink-700: oklch(0.361 0.0193 65);
-  --color-ink-800: oklch(0.263 0.0166 65);
-  --color-ink-900: oklch(0.184 0.0148 65);
+  --color-ink-50: oklch(0.985 0.004 40);
+  --color-ink-100: oklch(0.967 0.004 40);
+  --color-ink-200: oklch(0.922 0.004 40);
+  --color-ink-300: oklch(0.87 0.004 40);
+  --color-ink-400: oklch(0.708 0.004 40);
+  --color-ink-500: oklch(0.556 0.004 40);
+  --color-ink-600: oklch(0.439 0.004 40);
+  --color-ink-700: oklch(0.371 0.004 40);
+  --color-ink-800: oklch(0.269 0.004 40);
+  --color-ink-900: oklch(0.205 0.004 40);
 
   /* Argan amber -- the highlight colour (kept under the `gold` name so no
      component changes), taken from the amber label on SK's argan oil
      bottles. Used sparingly: eyebrows, stars, bestseller tags. */
-  --color-gold-50: #faf1e6;
-  --color-gold-100: #f3e0c8;
-  --color-gold-300: #dcae7a;
-  --color-gold-400: #c4864a;
-  --color-gold-500: #a8652a;
-  --color-gold-600: #8f5322;
-  --color-gold-700: #74421b;
+  --color-gold-50: #fbf3ee;
+  --color-gold-100: #f4e4da;
+  --color-gold-300: #ddb59c;
+  --color-gold-400: #cf9e82;
+  --color-gold-500: #c89374;
+  --color-gold-600: #a9725a;
+  --color-gold-700: #8a5a45;
 
   /* Seasonal pop colour (offer bar, gift-guide link, limited-time tiles).
      Argan amber for now, matching the emails; swap this ramp to change the
      season's colour in one place. */
-  --color-holiday-50: #faf1e6;
-  --color-holiday-100: #f3e0c8;
-  --color-holiday-500: #a8652a;
-  --color-holiday-600: #a8652a;
-  --color-holiday-700: #8f5322;
-  --color-holiday-800: #74421b;
+  --color-holiday-50: #fbf3ee;
+  --color-holiday-100: #f4e4da;
+  --color-holiday-500: #c89374;
+  --color-holiday-600: #b47e61;
+  --color-holiday-700: #a9725a;
+  --color-holiday-800: #8a5a45;
 
   /* Terracotta -- sale, urgency. */
   --color-accent-50: oklch(0.969 0.017 50);
@@ -75,9 +79,9 @@
   --font-sans:
     'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
     sans-serif;
-  /* Playfair Display for headings, John's pick (Dec 1): a classic serif that
-     gives SK Envision a beauty-brand voice. Inter stays for body text. */
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  /* Classic version: bold sans headings like today's site (the redesign
+     branch keeps Playfair Display). */
+  --font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
   --text-display-sm: 2rem;
   --text-display-sm--line-height: 1.12;
@@ -93,9 +97,9 @@
   /* Tight radii read as editorial and premium; pills read as playful. */
   /* SK's own shape (Dec 2026 redesign): pill buttons and fields, softly
      rounded tiles, instead of the square Olaplex-style corners. */
-  --radius-field: 9999px;
-  --radius-card: 0.75rem;
-  --radius-panel: 1rem;
+  --radius-field: 0.25rem;
+  --radius-card: 0.375rem;
+  --radius-panel: 0.5rem;
 
   --shadow-raised: 0 1px 2px oklch(0.184 0.006 85 / 0.05);
   --shadow-card:
@@ -109,23 +113,23 @@
 
 /* Semantic layer. Swap these to re-theme the whole storefront. */
 @theme static {
-  --color-surface: #fbf6ee;
-  --color-surface-raised: #fffcf7;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
   /* Warm stone: the one neutral every product photo sits on, which is what
      makes a mixed set of images read as one family. */
-  --color-surface-sunken: #f5ebdd;
-  --color-surface-inverse: #2a1d14;
-  --color-surface-brand: #efe2cf;
+  --color-surface-sunken: #f6ece7;
+  --color-surface-inverse: #111111;
+  --color-surface-brand: #f6ece7;
 
-  --color-border: #e9dcc8;
-  --color-border-strong: #d6c3a8;
+  --color-border: #eadfd8;
+  --color-border-strong: #d3c3b9;
 
-  --color-content: #2a1d14;
-  --color-content-muted: #6b4f37;
-  --color-content-subtle: #86735f;
-  --color-content-inverse: #fbf6ee;
+  --color-content: #111111;
+  --color-content-muted: #474747;
+  --color-content-subtle: #767676;
+  --color-content-inverse: #ffffff;
 
-  --color-focus: #2a1d14;
+  --color-focus: #111111;
 }
 
 /* ------------------------------------------------------------------ *
@@ -168,8 +172,11 @@
   /* Headings set in the display face are semibold by default (Playfair at
      700 reads heavy). This lives in the base layer, so an explicit weight
      utility (font-medium etc.) still wins. */
+  /* Classic version: the current site's bold sans headings, set in Inter
+     with a touch of negative tracking so large sizes stay tidy. */
   .font-display {
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: -0.015em;
   }
 
   p {

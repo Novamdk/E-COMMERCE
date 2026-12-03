@@ -32,8 +32,8 @@ export default function ShopPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="SK Envision"
-        title={activeCategory?.name ?? 'All products'}
+        banner="shop"
+        title={activeCategory?.name ?? 'Shop'}
         description={
           activeCategory?.description ??
           'Natural hair and body care, formulated without harsh chemicals.'

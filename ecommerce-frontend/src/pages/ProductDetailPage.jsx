@@ -9,18 +9,15 @@ import { Container } from '@/components/layout/Container';
 import { PageShell } from '@/components/layout/PageShell';
 import { useAsync } from '@/hooks/useAsync';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { FREE_SHIPPING_THRESHOLD, PROMO_CODES, ROUTES, SPIN_WHEEL } from '@/lib/constants';
-import { discountPercent, formatCurrency } from '@/lib/formatCurrency';
+import { ROUTES } from '@/lib/constants';
 import { primaryImage, textureImage } from '@/lib/productImage';
 import { breadcrumbLd, productLd } from '@/lib/seo';
 import { trackViewedProduct } from '@/lib/klaviyo';
 import { adViewItem } from '@/lib/adTags';
-import { getProductBySlug, getProducts } from '@/services/productService';
+import { getProductBySlug } from '@/services/productService';
 import { Gallery, ProductPurchasePanel, ProductReviews, RelatedProducts } from '@/features/catalog';
 import { useT } from '@/features/i18n';
-import { OfferMarquee, ShopTheLook } from '@/features/marketing';
-
-const WELCOME = PROMO_CODES[SPIN_WHEEL.PROMO_CODE];
+import { PageBanner, PRODUCT_VIDEOS } from '@/features/classic';
 
 /** Two-column placeholder matching the loaded layout. */
 function DetailSkeleton() {
@@ -49,9 +46,7 @@ export default function ProductDetailPage() {
   const { slug } = useParams();
   const { t, language } = useT();
   const fetchProduct = useCallback(() => getProductBySlug(slug, language), [slug, language]);
-  const fetchCatalog = useCallback(() => getProducts(language), [language]);
   const { data: product, loading, error, refetch } = useAsync(fetchProduct);
-  const catalog = useAsync(fetchCatalog);
 
   // Once per product shown, for browse-abandonment emails.
   const viewedId = product?.id;
@@ -118,31 +113,46 @@ export default function ProductDetailPage() {
   const texture = textureImage(product);
   const images = texture ? [...product.images, texture] : product.images;
 
-  const saving = discountPercent(product.price, product.compareAtPrice);
-  const ticker = [
-    saving > 0 && t('product.savings', { percent: saving }),
-    product.isBestSeller ? t('product.bestseller') : t('home.marquee.limited'),
-    t('announcements.freeShipping', {
-      amount: formatCurrency(FREE_SHIPPING_THRESHOLD, { compact: true }),
-    }),
-    t('home.marquee.welcome', { percent: WELCOME.value, code: WELCOME.code }),
-  ].filter(Boolean);
+  const video = PRODUCT_VIDEOS[product.slug];
 
   return (
     <>
-      <Container width="wide" className="pt-6 pb-16 lg:pt-10 lg:pb-24">
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-14">
-          {/* Keyed by slug so navigating between products resets the selected
+      {/* Classic version: the old site's photo banner with the product name
+          (the real <h1> stays in the purchase panel), then the product on
+          the blush ground, as today. */}
+      <PageBanner title={product.title} image="product" as="p" />
+      <div className="bg-surface-sunken">
+        <Container width="wide" className="pt-8 pb-16 lg:pt-12 lg:pb-24">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-14">
+            {/* Keyed by slug so navigating between products resets the selected
               image and the chosen variant, instead of carrying them over. */}
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <Gallery key={product.slug} images={images} title={product.title} />
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <Gallery key={product.slug} images={images} title={product.title} />
+            </div>
+            <ProductPurchasePanel key={product.slug} product={product} />
           </div>
-          <ProductPurchasePanel key={product.slug} product={product} />
-        </div>
-      </Container>
+        </Container>
+      </div>
 
-      <OfferMarquee messages={ticker} />
-      <ShopTheLook products={catalog.data ?? []} />
+      {video && (
+        <Container width="wide" className="py-16 lg:py-20">
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-14">
+            <video
+              src={`${video}#t=0.5`}
+              controls
+              playsInline
+              preload="metadata"
+              controlsList="nodownload"
+              aria-label={`${product.title} video`}
+              className="rounded-panel mx-auto aspect-[9/16] w-full max-w-xs bg-black object-cover lg:max-w-none"
+            />
+            <div className="max-w-xl">
+              <h2 className="font-display text-3xl">See it in action</h2>
+              <p className="text-content-muted mt-4 leading-relaxed">{product.description}</p>
+            </div>
+          </div>
+        </Container>
+      )}
 
       <Container width="wide" className="pb-20">
         <ProductReviews productId={product.id} />

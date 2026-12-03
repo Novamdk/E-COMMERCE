@@ -91,6 +91,7 @@ export const en = {
     bag: 'Your bag',
     company: 'SK Envision',
     story: 'Our story',
+    affiliate: 'Affiliate program',
     wishlist: 'Wishlist',
     signIn: 'Sign in',
     rights: '© {year} SK Envision. All rights reserved.',

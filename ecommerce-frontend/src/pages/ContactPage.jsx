@@ -7,13 +7,12 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { PageShell } from '@/components/layout/PageShell';
 import { useForm } from '@/hooks/useForm';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { CONTACT, ROUTES } from '@/lib/constants';
+import { CONTACT } from '@/lib/constants';
 import { email as validateEmail, required } from '@/lib/validators';
 
 const SCHEMA = {
-  name: required('Your name'),
+  firstName: required('First name'),
   email: validateEmail,
-  subject: required('Subject'),
   message: (value) => {
     const text = String(value ?? '').trim();
     if (!text) return 'Please tell us how we can help.';
@@ -24,7 +23,7 @@ const SCHEMA = {
 const DETAILS = [
   { icon: FiMail, label: 'Email', value: CONTACT.EMAIL, href: `mailto:${CONTACT.EMAIL}` },
   { icon: FiPhone, label: 'Phone', value: CONTACT.PHONE, href: CONTACT.PHONE_HREF },
-  { icon: FiClock, label: 'Response time', value: 'Within one business day' },
+  { icon: FiClock, label: 'Business hours', value: 'Monday – Friday: 9:00 AM – 5:00 PM' },
   { icon: FiMapPin, label: 'Mailing address', value: CONTACT.ADDRESS_LINES.join(', ') },
 ];
 
@@ -33,10 +32,13 @@ const DETAILS = [
  * shopper's own email app, addressed to us and filled in. Nothing is lost
  * and replies land in their inbox.
  */
-function openEmailDraft({ name, email, subject, message }) {
-  const body = `${message.trim()}\n\n${name.trim()}\n${email.trim()}`;
+function openEmailDraft({ firstName, lastName, email, phone, message }) {
+  const name = `${firstName.trim()} ${lastName.trim()}`.trim();
+  const body = [message.trim(), '', name, email.trim(), phone.trim()]
+    .filter((line, index) => index < 2 || line)
+    .join('\n');
   window.location.href = `mailto:${CONTACT.EMAIL}?subject=${encodeURIComponent(
-    subject.trim(),
+    `Message from ${name}`,
   )}&body=${encodeURIComponent(body)}`;
 }
 
@@ -45,7 +47,7 @@ export default function ContactPage() {
   const [isSent, setIsSent] = useState(false);
 
   const form = useForm({
-    initialValues: { name: '', email: '', subject: '', message: '' },
+    initialValues: { firstName: '', lastName: '', email: '', phone: '', message: '' },
     schema: SCHEMA,
     onSubmit: (values) => {
       openEmailDraft(values);
@@ -53,104 +55,38 @@ export default function ContactPage() {
     },
   });
 
+  // Classic version: today's contact page layout. "Get in touch / Let's
+  // connect" with the contact cards on the left, "We're here to help" and
+  // the form on the right. SK's own email and phone, not the old Gmail.
   return (
     <PageShell>
-      <PageHeader
-        title="Get in touch"
-        description="Questions about a product, an order, or which formula suits your hair type — send them over."
-        breadcrumbs={[{ label: 'Home', to: ROUTES.HOME }, { label: 'Contact' }]}
-      />
+      <PageHeader title="Contact" banner="contact" />
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-16">
-        <div className="max-w-xl">
-          {isSent ? (
-            <div className="rounded-panel border-border bg-surface-raised border p-8">
-              <span className="bg-success-50 text-success-600 grid size-12 place-items-center rounded-full">
-                <FiCheckCircle aria-hidden="true" className="size-6" />
-              </span>
-              <h2 className="font-display mt-5 text-2xl">Almost there</h2>
-              <p className="text-content-muted mt-2 text-sm leading-relaxed">
-                Your email app should have opened with your message ready to send. Press send there
-                and we will reply within one business day. Nothing opened? Email us at{' '}
-                <a href={`mailto:${CONTACT.EMAIL}`} className="text-content font-medium underline">
-                  {CONTACT.EMAIL}
-                </a>
-                .
-              </p>
-              <Button
-                variant="secondary"
-                className="mt-6"
-                onClick={() => {
-                  form.reset();
-                  setIsSent(false);
-                }}
-              >
-                Write another message
-              </Button>
-            </div>
-          ) : (
-            <form onSubmit={form.handleSubmit} noValidate className="flex flex-col gap-4">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <FormField id="name" label="Your name" error={form.errors.name}>
-                  <Input
-                    autoComplete="name"
-                    hasError={Boolean(form.errors.name)}
-                    {...form.getFieldProps('name')}
-                  />
-                </FormField>
+      <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <p className="text-gold-600 text-xs font-semibold tracking-[0.18em] uppercase">
+            Get in touch
+          </p>
+          <h2 className="font-display mt-3 text-3xl sm:text-4xl">Let&apos;s Connect</h2>
+          <p className="text-content-muted mt-4 max-w-lg leading-relaxed">
+            Have questions about our products or your order? Our friendly support team is here to
+            help. Reach out to us anytime, and we’ll respond as quickly as possible.
+          </p>
 
-                <FormField id="email" label="Email address" error={form.errors.email}>
-                  <Input
-                    type="email"
-                    autoComplete="email"
-                    hasError={Boolean(form.errors.email)}
-                    {...form.getFieldProps('email')}
-                  />
-                </FormField>
-              </div>
-
-              <FormField id="subject" label="Subject" error={form.errors.subject}>
-                <Input
-                  placeholder="Which product is this about?"
-                  hasError={Boolean(form.errors.subject)}
-                  {...form.getFieldProps('subject')}
-                />
-              </FormField>
-
-              <FormField id="message" label="Message" error={form.errors.message}>
-                <textarea
-                  rows={6}
-                  placeholder="Tell us what you need…"
-                  aria-invalid={Boolean(form.errors.message) || undefined}
-                  className={`rounded-field bg-surface-raised placeholder:text-content-subtle w-full border px-3.5 py-3 text-[0.9375rem] ${
-                    form.errors.message
-                      ? 'border-danger-500'
-                      : 'border-border hover:border-border-strong focus:border-brand-600'
-                  }`}
-                  {...form.getFieldProps('message')}
-                />
-              </FormField>
-
-              <Button type="submit" size="lg" className="self-start">
-                Continue in email
-              </Button>
-            </form>
-          )}
-        </div>
-
-        <aside className="rounded-panel border-border bg-surface-raised h-fit border p-6">
-          <h2 className="font-display text-xl">Other ways to reach us</h2>
-          <dl className="mt-5 space-y-5">
+          <dl className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             {DETAILS.map((detail) => (
-              <div key={detail.label} className="flex gap-3">
-                <span className="bg-surface-brand text-brand-700 grid size-9 shrink-0 place-items-center rounded-full">
-                  <detail.icon aria-hidden="true" className="size-4" />
+              <div
+                key={detail.label}
+                className="border-border bg-surface-raised rounded-panel shadow-card flex items-center gap-4 border p-4"
+              >
+                <span className="bg-gold-500 grid size-11 shrink-0 place-items-center rounded-full text-white">
+                  <detail.icon aria-hidden="true" className="size-5" />
                 </span>
-                <div>
-                  <dt className="text-content-subtle text-xs">{detail.label}</dt>
-                  <dd className="text-sm font-medium break-words">
+                <div className="min-w-0">
+                  <dt className="font-semibold">{detail.label}</dt>
+                  <dd className="text-content-muted text-sm break-words">
                     {detail.href ? (
-                      <a href={detail.href} className="hover:underline">
+                      <a href={detail.href} className="hover:text-content hover:underline">
                         {detail.value}
                       </a>
                     ) : (
@@ -161,7 +97,100 @@ export default function ContactPage() {
               </div>
             ))}
           </dl>
-        </aside>
+        </div>
+
+        <div>
+          <h2 className="font-display text-3xl sm:text-4xl">We&apos;re Here to Help</h2>
+          <p className="text-content-muted mt-4 leading-relaxed">
+            Whether you have a question about our products, your order, or need personalized
+            assistance, we’re here to help. Complete the form below, and we’ll respond as quickly as
+            possible.
+          </p>
+
+          <div className="border-border bg-surface-sunken rounded-panel mt-6 border p-5 sm:p-7">
+            {isSent ? (
+              <div>
+                <span className="bg-success-50 text-success-600 grid size-12 place-items-center rounded-full">
+                  <FiCheckCircle aria-hidden="true" className="size-6" />
+                </span>
+                <h3 className="font-display mt-5 text-2xl">Almost there</h3>
+                <p className="text-content-muted mt-2 text-sm leading-relaxed">
+                  Your email app should have opened with your message ready to send. Press send
+                  there and we will reply as soon as we can. Nothing opened? Email us at{' '}
+                  <a
+                    href={`mailto:${CONTACT.EMAIL}`}
+                    className="text-content font-medium underline"
+                  >
+                    {CONTACT.EMAIL}
+                  </a>
+                  .
+                </p>
+                <Button
+                  variant="secondary"
+                  className="mt-6"
+                  onClick={() => {
+                    form.reset();
+                    setIsSent(false);
+                  }}
+                >
+                  Write another message
+                </Button>
+              </div>
+            ) : (
+              <form onSubmit={form.handleSubmit} noValidate className="flex flex-col gap-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <FormField id="firstName" label="First name" error={form.errors.firstName}>
+                    <Input
+                      autoComplete="given-name"
+                      hasError={Boolean(form.errors.firstName)}
+                      {...form.getFieldProps('firstName')}
+                    />
+                  </FormField>
+                  <FormField id="lastName" label="Last name">
+                    <Input autoComplete="family-name" {...form.getFieldProps('lastName')} />
+                  </FormField>
+                  <FormField id="email" label="Email" error={form.errors.email}>
+                    <Input
+                      type="email"
+                      autoComplete="email"
+                      hasError={Boolean(form.errors.email)}
+                      {...form.getFieldProps('email')}
+                    />
+                  </FormField>
+                  <FormField id="phone" label="Phone number (optional)">
+                    <Input type="tel" autoComplete="tel" {...form.getFieldProps('phone')} />
+                  </FormField>
+                </div>
+
+                <FormField id="message" label="Message" error={form.errors.message}>
+                  <textarea
+                    rows={5}
+                    placeholder="Tell us what you need…"
+                    aria-invalid={Boolean(form.errors.message) || undefined}
+                    className={`rounded-field bg-surface-raised placeholder:text-content-subtle w-full border px-3.5 py-3 text-[0.9375rem] ${
+                      form.errors.message
+                        ? 'border-danger-500'
+                        : 'border-border hover:border-border-strong focus:border-brand-600'
+                    }`}
+                    {...form.getFieldProps('message')}
+                  />
+                </FormField>
+
+                <Button
+                  type="submit"
+                  size="lg"
+                  isFullWidth
+                  className="bg-gold-500 hover:bg-gold-600"
+                >
+                  Send message
+                </Button>
+                <p className="text-content-subtle text-center text-xs">
+                  Opens your email app with the message ready to send.
+                </p>
+              </form>
+            )}
+          </div>
+        </div>
       </div>
     </PageShell>
   );

@@ -1,267 +1,136 @@
-import { useCallback, useMemo } from 'react';
+import { FiFeather, FiHeart, FiRefreshCw } from 'react-icons/fi';
 import { Button } from '@/components/ui/Button';
-import { ErrorPanel } from '@/components/ui/ErrorPanel';
 import { Image } from '@/components/ui/Image';
-import { Skeleton } from '@/components/ui/Skeleton';
 import { Container } from '@/components/layout/Container';
-import { PageShell } from '@/components/layout/PageShell';
-import { useAsync } from '@/hooks/useAsync';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { RETURN_WINDOW_DAYS } from '@/data/policies';
-import { quizPath, ROUTES } from '@/lib/constants';
-import { getProducts, getSiteContent } from '@/services/productService';
+import { ROUTES } from '@/lib/constants';
 import { useT } from '@/features/i18n';
+import { ABOUT_VIDEOS, LONG_HAIR_PHOTO, PageBanner, VideoWall } from '@/features/classic';
 
-const EYEBROW = 'text-[0.6875rem] font-semibold tracking-[0.2em] uppercase';
-
-/** Key ingredients, each shown with the texture shot of a formula that carries it. */
-const INGREDIENTS = [
-  { id: 'argan', image: 'texture-shampoo' },
-  { id: 'collagen', image: 'texture-cream' },
-  { id: 'protein', image: 'texture-nude' },
-  { id: 'botanicals', image: 'texture-serum' },
+const VALUES = [
+  { icon: FiFeather, title: 'Natural Ingredients' },
+  { icon: FiHeart, title: 'Cruelty Free' },
+  { icon: FiRefreshCw, title: 'Recyclable Packaging' },
 ];
 
 /**
- * Editorial split block: a tall image beside an eyebrow, heading and copy.
- * `isReversed` puts the image on the right from lg up.
- */
-function Story({ image, alt, eyebrow, heading, body, isReversed = false }) {
-  return (
-    <section>
-      <Container width="wide" className="py-16 lg:py-28">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-24">
-          <div className={isReversed ? 'lg:order-2' : undefined}>
-            <Image
-              name={image}
-              alt={alt}
-              sizes="(min-width: 1024px) 40rem, 100vw"
-              ratio="aspect-[4/5]"
-            />
-          </div>
-          <div className="max-w-lg">
-            <p className={`${EYEBROW} text-gold-600`}>{eyebrow}</p>
-            <h2 className="font-display text-display-sm sm:text-display mt-5">{heading}</h2>
-            <p className="text-content-muted mt-6 text-lg leading-relaxed">{body}</p>
-          </div>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-/**
- * The brand story, laid out like a campaign page: a full-bleed still life,
- * one large mission line, two editorial splits, a band of numbers taken from
- * the catalog, the key ingredients and a closing call to action.
+ * Classic version of About Us: today's page, its words and order, tidied.
+ * Banner, the "Natural Ingredients Only" story beside the long-hair photo,
+ * the "Natural Beauty, Real Results" band, the values row and the videos.
+ *
+ * Changed: the band's old picture carried "91% / 89%" result figures, so it
+ * shows the eye cream's own packshot instead; the "Carbon Natural" value is
+ * left out until SK can back a carbon claim.
  */
 export default function AboutPage() {
-  const { t, language } = useT();
+  const { t } = useT();
   usePageMeta({ title: t('nav.aboutUs'), description: t('seo.about'), path: '/about' });
-
-  const fetchContent = useCallback(() => getSiteContent(language), [language]);
-  const fetchProducts = useCallback(() => getProducts(language), [language]);
-  const content = useAsync(fetchContent);
-  const products = useAsync(fetchProducts);
-
-  /** Review count and review-weighted average rating across the range. */
-  const ratings = useMemo(() => {
-    const list = products.data ?? [];
-    const reviews = list.reduce((sum, product) => sum + product.reviewCount, 0);
-    if (reviews === 0) return null;
-    const weighted = list.reduce((sum, product) => sum + product.rating * product.reviewCount, 0);
-    return { reviews, average: weighted / reviews };
-  }, [products.data]);
-
-  if (content.loading) {
-    return (
-      <PageShell>
-        <Skeleton className="aspect-[4/3] w-full sm:aspect-[16/7]" radius="panel" />
-        <Skeleton className="mx-auto mt-16 h-10 w-2/3 max-w-2xl" />
-        <Skeleton className="mx-auto mt-4 h-10 w-1/2 max-w-xl" />
-      </PageShell>
-    );
-  }
-
-  if (content.error || !content.data) {
-    return (
-      <PageShell>
-        <ErrorPanel
-          title="This page could not load"
-          error={content.error}
-          onRetry={content.refetch}
-        />
-      </PageShell>
-    );
-  }
-
-  const { about, benefits } = content.data;
-  const numbers = new Intl.NumberFormat(language);
-
-  const stats = [
-    ratings && {
-      value: ratings.average.toFixed(1),
-      suffix: '★',
-      label: t('aboutPage.stats.rating'),
-    },
-    ratings && {
-      value: numbers.format(Math.floor(ratings.reviews / 1000) * 1000),
-      suffix: '+',
-      label: t('aboutPage.stats.reviews'),
-    },
-    { value: '100', suffix: '%', label: t('aboutPage.stats.crueltyFree') },
-    { value: String(RETURN_WINDOW_DAYS), suffix: '', label: t('aboutPage.stats.returns') },
-  ].filter(Boolean);
 
   return (
     <>
-      {/* Hero: full-bleed still life, copy over its empty left side from lg up. */}
-      <section className="relative">
-        <Image
-          name="about-hero"
-          alt={t('aboutPage.heroAlt')}
-          sizes="100vw"
-          priority
-          ratio="aspect-[4/3] sm:aspect-[16/8] lg:aspect-[16/7]"
-          imgClassName="object-[70%_50%]"
-        />
-        <Container width="wide" className="lg:absolute lg:inset-0 lg:flex lg:items-center">
-          <div className="max-w-xl py-10 lg:py-0">
-            <p className={`${EYEBROW} text-gold-700`}>{t('aboutPage.eyebrow')}</p>
-            <h1 className="font-display text-display sm:text-display-lg mt-5">
-              {t('aboutPage.title')}
-            </h1>
-            <p className="text-content-muted mt-6 max-w-md text-lg leading-relaxed">
-              {t('aboutPage.intro')}
+      <PageBanner title="About us" image="about" isBleed={false} />
+
+      <section aria-labelledby="about-story-heading" className="py-16 sm:py-24">
+        <Container className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div>
+            <p className="text-gold-600 text-xs font-semibold tracking-[0.18em] uppercase">
+              Home made beauty products
             </p>
-          </div>
-        </Container>
-      </section>
-
-      {/* Mission line */}
-      <section className="border-border border-y">
-        <Container width="wide" className="py-20 text-center lg:py-32">
-          <Image
-            name="brand-mark"
-            alt=""
-            sizes="5rem"
-            ratio="aspect-[400/319]"
-            fit="contain"
-            isTransparent
-            className="mx-auto w-16"
-          />
-          <p className="font-display mx-auto mt-10 max-w-4xl text-[1.75rem] leading-[1.2] tracking-[-0.015em] sm:text-[2.5rem] lg:text-[3.25rem]">
-            {t('aboutPage.mission')}
-          </p>
-        </Container>
-      </section>
-
-      <Story
-        image="category-skin"
-        alt={t('aboutPage.whoAlt')}
-        eyebrow={t('aboutPage.whoEyebrow')}
-        heading={t('aboutPage.whoTitle')}
-        body={about.paragraphs[0]}
-      />
-
-      {/* Numbers band */}
-      <section className="bg-surface-inverse text-content-inverse">
-        <Container width="wide" className="py-16 lg:py-20">
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="border-gold-500/40 flex flex-col-reverse border-l pl-5 lg:pl-8"
-              >
-                <dt className="text-content-inverse/70 mt-3 text-xs tracking-[0.14em] uppercase">
-                  {stat.label}
-                </dt>
-                <dd className="font-display text-4xl sm:text-5xl lg:text-6xl">
-                  {stat.value}
-                  <span className="text-gold-400">{stat.suffix}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
-      </section>
-
-      <Story
-        image="routine-hair"
-        alt={t('aboutPage.promiseAlt')}
-        eyebrow={t('aboutPage.promiseEyebrow')}
-        heading={t('aboutPage.promiseTitle')}
-        body={about.paragraphs[1]}
-        isReversed
-      />
-
-      {/* Key ingredients */}
-      <section className="bg-surface-brand">
-        <Container width="wide" className="py-20 lg:py-28">
-          <div className="max-w-2xl">
-            <p className={`${EYEBROW} text-gold-700`}>{t('aboutPage.ingredientsEyebrow')}</p>
-            <h2 className="font-display text-display-sm sm:text-display mt-5">
-              {t('aboutPage.ingredientsTitle')}
+            <h2
+              id="about-story-heading"
+              className="font-display mt-4 text-3xl leading-tight sm:text-4xl"
+            >
+              <span className="text-gold-500">Natural Ingredients Only</span> is our philosophy for
+              our beauty care products.
             </h2>
+            <div className="text-content-muted mt-6 space-y-4 leading-relaxed">
+              <p>
+                At <strong className="text-content">SK Envision</strong>, we are passionate about
+                creating premium natural hair and body care products that inspire confidence and
+                support healthy beauty. We carefully select high-quality, naturally derived
+                ingredients to develop formulas that nourish, protect, and revitalize your skin and
+                hair without unnecessary harsh chemicals.
+              </p>
+              <p>
+                Our commitment goes beyond beauty. We believe in clean, sustainable, and ethical
+                skincare by using cruelty-free practices and environmentally responsible packaging
+                whenever possible. Every product is designed to deliver effective results while
+                being gentle enough for everyday use.
+              </p>
+              <p>
+                Whether you’re looking for healthier hair, radiant skin, or a complete self-care
+                routine, SK Envision is dedicated to providing trusted beauty solutions that combine
+                nature, innovation, and quality. Our mission is to help you look and feel your best
+                with products you can use with confidence every day.
+              </p>
+            </div>
           </div>
-          <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4 lg:gap-x-8">
-            {INGREDIENTS.map((ingredient) => (
-              <li key={ingredient.id}>
-                <Image
-                  name={ingredient.image}
-                  alt=""
-                  sizes="(min-width: 1024px) 20rem, 50vw"
-                  ratio="aspect-square"
-                />
-                <h3 className="mt-5 text-sm font-semibold tracking-[0.14em] uppercase">
-                  {t(`aboutPage.ingredients.${ingredient.id}.name`)}
-                </h3>
-                <p className="text-content-muted mt-2 text-sm leading-relaxed">
-                  {t(`aboutPage.ingredients.${ingredient.id}.body`)}
-                </p>
+          <img
+            src={LONG_HAIR_PHOTO}
+            alt="A woman with long, smooth hair beside SK Envision Argan Oil Hair Mask"
+            loading="lazy"
+            decoding="async"
+            className="rounded-panel shadow-lifted aspect-[4/5] w-full object-cover"
+          />
+        </Container>
+      </section>
+
+      <section aria-labelledby="results-heading" className="bg-surface-sunken py-16 sm:py-24">
+        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="bg-surface-raised rounded-panel shadow-card p-6">
+            <Image
+              name="retinal-eye-lift-0"
+              alt="SK Envision anti-aging eye cream"
+              sizes="(min-width: 1024px) 36rem, 100vw"
+              ratio="aspect-square"
+              fit="contain"
+              isTransparent
+            />
+          </div>
+          <div>
+            <h2 id="results-heading" className="font-display text-3xl sm:text-4xl">
+              Natural Beauty, Real Results
+            </h2>
+            <div className="text-content-muted mt-6 space-y-4 leading-relaxed">
+              <p>
+                Enhance your natural glow with our carefully crafted beauty products made from pure
+                ingredients. Our formulas are designed to nourish, lift, and brighten your skin
+                without harsh chemicals. Experience visible results and long-lasting care that keeps
+                your skin healthy and radiant.
+              </p>
+              <p>
+                Our skincare solutions are inspired by nature and backed by quality ingredients. We
+                ensure every product delivers both care and confidence in your daily routine.
+                Carefully selected ingredients help restore balance and natural softness. We believe
+                beauty should be simple, safe, and effective for everyone.
+              </p>
+            </div>
+            <Button to={ROUTES.SHOP} className="mt-8">
+              Shop now
+            </Button>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-label="What we stand for" className="py-14 sm:py-16">
+        <Container>
+          <ul className="grid gap-4 sm:grid-cols-3">
+            {VALUES.map((value) => (
+              <li
+                key={value.title}
+                className="border-border rounded-panel flex items-center gap-4 border p-5"
+              >
+                <span className="bg-gold-500 grid size-12 shrink-0 place-items-center rounded-full text-white">
+                  <value.icon aria-hidden="true" className="size-5" />
+                </span>
+                <span className="font-semibold">{value.title}</span>
               </li>
             ))}
           </ul>
         </Container>
       </section>
 
-      {/* What we stand by */}
-      <section>
-        <Container width="wide" className="py-20 lg:py-28">
-          <h2 className="font-display text-display-sm sm:text-display max-w-xl">
-            {t('aboutPage.valuesTitle')}
-          </h2>
-          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {benefits.map((benefit, index) => (
-              <li key={benefit.title} className="border-content/15 border-t pt-6">
-                <span className="text-gold-600 font-display text-sm tabular-nums">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="mt-4 text-lg font-medium">{benefit.title}</h3>
-                <p className="text-content-muted mt-2 text-sm leading-relaxed">{benefit.body}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
-
-      {/* Closing call to action */}
-      <section className="bg-gold-sheen">
-        <Container width="wide" className="py-20 text-center lg:py-24">
-          <h2 className="font-display text-display-sm sm:text-display mx-auto max-w-2xl">
-            {t('aboutPage.ctaTitle')}
-          </h2>
-          <p className="text-content-muted mx-auto mt-4 max-w-md">{t('aboutPage.ctaBody')}</p>
-          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button to={quizPath('hair')} size="lg">
-              {t('aboutPage.ctaQuiz')}
-            </Button>
-            <Button to={ROUTES.SHOP} variant="outline" size="lg">
-              {t('nav.shopAll')}
-            </Button>
-          </div>
-        </Container>
-      </section>
+      <VideoWall videos={ABOUT_VIDEOS} />
     </>
   );
 }

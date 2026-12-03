@@ -19,6 +19,7 @@ const WishlistPage = lazy(() => import('@/pages/WishlistPage'));
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
 const StoresPage = lazy(() => import('@/pages/StoresPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage'));
+const AffiliatePage = lazy(() => import('@/pages/AffiliatePage'));
 const SignInPage = lazy(() => import('@/pages/SignInPage'));
 const SignUpPage = lazy(() => import('@/pages/SignUpPage'));
 const CheckoutLayout = lazy(() => import('@/pages/CheckoutLayout'));
@@ -58,6 +59,7 @@ export const routes = [
       { path: 'about', element: <AboutPage /> },
       ...(SHOW_STORE_FINDER ? [{ path: 'stores', element: <StoresPage /> }] : []),
       { path: 'contact', element: <ContactPage /> },
+      { path: 'affiliate', element: <AffiliatePage /> },
       { path: 'shipping', element: <PolicyPage slug="shipping" /> },
       { path: 'returns', element: <PolicyPage slug="returns" /> },
       { path: 'privacy', element: <PolicyPage slug="privacy" /> },
