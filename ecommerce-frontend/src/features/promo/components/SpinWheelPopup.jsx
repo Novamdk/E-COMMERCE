@@ -15,6 +15,7 @@ import { useT } from '@/features/i18n';
 import { subscribeEmail } from '@/services/subscribeService';
 import { ConfettiBurst } from './ConfettiBurst';
 import { SpinWheel } from './SpinWheel';
+import { ARGAN_DUO_CUTOUT } from '@/features/classic';
 
 const TITLE_ID = 'spin-wheel-title';
 const PROMO = PROMO_CODES[SPIN_WHEEL.PROMO_CODE];
@@ -124,7 +125,7 @@ export function SpinWheelPopup() {
           type="button"
           onClick={close}
           aria-label={t('welcome.close')}
-          className="rounded-field text-content-muted hover:bg-ink-100 hover:text-content absolute top-3 right-3 z-10 grid size-9 place-items-center bg-white/80 backdrop-blur transition-colors md:bg-transparent md:backdrop-blur-none"
+          className="text-content hover:bg-surface-sunken focus-visible:outline-gold-500 absolute top-3 right-3 z-10 grid size-9 place-items-center rounded-full bg-white/90 transition-colors focus-visible:rounded-full"
         >
           <FiX className="size-5" />
         </button>
@@ -135,13 +136,16 @@ export function SpinWheelPopup() {
           <div
             className={cn('relative md:block', isWheelStep ? 'hidden' : 'h-44 sm:h-56 md:h-auto')}
           >
-            <div className="absolute inset-0">
-              <Image
-                name="welcome-gift"
-                alt={t('welcome.imageAlt')}
-                sizes="(min-width: 768px) 28rem, 100vw"
-                className="size-full"
-                imgClassName="object-[50%_62%] md:object-center"
+            {/* Classic version: the old site's own pop-up picture, the argan
+              shampoo and conditioner, on the site's blush ground instead of
+              the dark amber gift photo. */}
+            <div className="bg-surface-sunken absolute inset-0 grid place-items-center p-6 md:p-10">
+              <img
+                src={ARGAN_DUO_CUTOUT}
+                alt="SK Envision Argan Oil Shampoo and Conditioner"
+                loading="lazy"
+                decoding="async"
+                className="max-h-full w-auto object-contain drop-shadow-xl"
               />
             </div>
           </div>
@@ -249,8 +253,8 @@ export function SpinWheelPopup() {
                 <h2 id={TITLE_ID} className="font-display text-3xl tracking-tight uppercase">
                   {t('welcome.claimedTitle')}
                 </h2>
-                <p className="bg-success-50 text-success-600 rounded-field flex items-center justify-center gap-2 px-4 py-3 text-sm">
-                  <FiCheck aria-hidden="true" className="size-4" />
+                <p className="bg-surface-sunken text-content rounded-field flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium">
+                  <FiCheck aria-hidden="true" className="text-gold-500 size-4" />
                   {t('welcome.applied', { percent: PROMO.value })}
                 </p>
                 <p className="text-content-muted text-sm">

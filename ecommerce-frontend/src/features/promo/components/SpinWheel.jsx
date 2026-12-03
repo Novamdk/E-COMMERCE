@@ -18,15 +18,20 @@ const TICKS = 48;
 const DARK_INK = '#111111';
 const LIGHT_INK = '#ffffff';
 const RIM_BASE = '#111111';
+// Classic version: the site's own three colours only. Black and blush
+// alternate, and the winning slice is the tan accent used on the site's
+// labels and buttons, so the wheel reads as part of the page.
+const TAN = '#c89374';
+const BLUSH = '#f6ece7';
 const SEGMENT_COLOURS = [
-  { fill: '#f6ece7', ink: DARK_INK }, // blush
-  { fill: '#111111', ink: LIGHT_INK }, // black
-  { fill: '#ddb59c', ink: DARK_INK }, // sand
-  { fill: '#c89374', ink: DARK_INK }, // tan
-  { fill: 'url(#spin-wheel-gold)', ink: DARK_INK }, // gold, the winning slice
-  { fill: '#474747', ink: LIGHT_INK }, // charcoal
-  { fill: '#ffffff', ink: DARK_INK }, // white
-  { fill: '#8a5a45', ink: LIGHT_INK }, // deep tan
+  { fill: BLUSH, ink: DARK_INK },
+  { fill: '#111111', ink: LIGHT_INK },
+  { fill: BLUSH, ink: DARK_INK },
+  { fill: '#111111', ink: LIGHT_INK },
+  { fill: TAN, ink: LIGHT_INK }, // the winning slice
+  { fill: '#111111', ink: LIGHT_INK },
+  { fill: BLUSH, ink: DARK_INK },
+  { fill: '#111111', ink: LIGHT_INK },
 ];
 
 /** @param {number} angleDeg clockwise from 12 o'clock */
@@ -111,8 +116,8 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
       >
         <defs>
           <linearGradient id="spin-wheel-pointer" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="oklch(0.9 0.08 88)" />
-            <stop offset="1" stopColor="oklch(0.62 0.11 72)" />
+            <stop offset="0" stopColor={TAN} />
+            <stop offset="1" stopColor={TAN} />
           </linearGradient>
         </defs>
         <path
@@ -131,8 +136,8 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="block w-full">
           <defs>
             <linearGradient id="spin-wheel-rim" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="oklch(0.84 0.1 85)" />
-              <stop offset="1" stopColor="oklch(0.58 0.11 70)" />
+              <stop offset="0" stopColor={TAN} />
+              <stop offset="1" stopColor={TAN} />
             </linearGradient>
           </defs>
           <circle cx={CENTER} cy={CENTER} r={CENTER - 1} fill={RIM_BASE} />
@@ -155,7 +160,7 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
                 y1={y1}
                 x2={x2}
                 y2={y2}
-                stroke="#c9a774"
+                stroke={TAN}
                 strokeOpacity={index % 6 === 0 ? 0.9 : 0.35}
                 strokeWidth="1"
               />
@@ -167,9 +172,8 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
           <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="block size-full">
             <defs>
               <linearGradient id="spin-wheel-gold" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="oklch(0.9 0.08 88)" />
-                <stop offset="0.5" stopColor="oklch(0.78 0.12 80)" />
-                <stop offset="1" stopColor="oklch(0.66 0.12 72)" />
+                <stop offset="0" stopColor={TAN} />
+                <stop offset="1" stopColor={TAN} />
               </linearGradient>
             </defs>
             {SPIN_WHEEL.SEGMENTS.map((label, index) => {
@@ -182,8 +186,8 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
                   <path
                     d={slicePath(start, start + SLICE)}
                     fill={colour.fill}
-                    stroke="#c9a774"
-                    strokeOpacity="0.6"
+                    stroke="#ffffff"
+                    strokeOpacity="0.9"
                     strokeWidth="1"
                   />
                   <text
@@ -191,7 +195,7 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
                     y={ly}
                     fill={colour.ink}
                     fontSize="18"
-                    fontWeight="500"
+                    fontWeight="700"
                     letterSpacing="0.04em"
                     textAnchor="middle"
                     dominantBaseline="central"
@@ -212,7 +216,7 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
           <text
             x={CENTER}
             y={CENTER}
-            fill="#dcc39a"
+            fill={TAN}
             fontSize="12"
             fontWeight="600"
             textAnchor="middle"
