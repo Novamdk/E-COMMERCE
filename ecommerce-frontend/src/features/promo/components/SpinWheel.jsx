@@ -15,23 +15,25 @@ const TICKS = 48;
  * alternate so every prize label has strong contrast. Literal colours on
  * purpose: the pop-up sits outside any page theme, and this is artwork.
  */
-const DARK_INK = '#111111';
+// Classic version, warm nudes that pop: blush, peach, rosy nude, caramel
+// and terracotta, with deep cocoa for contrast. Light and dark slices
+// alternate so every label reads, and the winning 25% slice is a rose-gold
+// gradient so the eye lands on it.
+const COCOA = '#3d2019';
 const LIGHT_INK = '#ffffff';
-const RIM_BASE = '#111111';
-// Classic version: the site's own three colours only. Black and blush
-// alternate, and the winning slice is the tan accent used on the site's
-// labels and buttons, so the wheel reads as part of the page.
-const TAN = '#c89374';
-const BLUSH = '#f6ece7';
+const RIM_BASE = COCOA;
+const ROSE_LIGHT = '#f6b59a';
+const ROSE_DEEP = '#c4583a';
+const PEACH = '#ffd3b8';
 const SEGMENT_COLOURS = [
-  { fill: BLUSH, ink: DARK_INK },
-  { fill: '#111111', ink: LIGHT_INK },
-  { fill: BLUSH, ink: DARK_INK },
-  { fill: '#111111', ink: LIGHT_INK },
-  { fill: TAN, ink: LIGHT_INK }, // the winning slice
-  { fill: '#111111', ink: LIGHT_INK },
-  { fill: BLUSH, ink: DARK_INK },
-  { fill: '#111111', ink: LIGHT_INK },
+  { fill: '#fbe2d6', ink: COCOA }, // blush
+  { fill: '#c4583a', ink: LIGHT_INK }, // terracotta
+  { fill: PEACH, ink: COCOA }, // peach
+  { fill: '#6e3a2b', ink: LIGHT_INK }, // cocoa
+  { fill: 'url(#spin-wheel-gold)', ink: LIGHT_INK }, // the winning slice
+  { fill: '#b8754a', ink: LIGHT_INK }, // caramel
+  { fill: '#eeb3a0', ink: COCOA }, // rosy nude
+  { fill: '#6e3a2b', ink: LIGHT_INK }, // cocoa
 ];
 
 /** @param {number} angleDeg clockwise from 12 o'clock */
@@ -116,8 +118,8 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
       >
         <defs>
           <linearGradient id="spin-wheel-pointer" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor={TAN} />
-            <stop offset="1" stopColor={TAN} />
+            <stop offset="0" stopColor={ROSE_LIGHT} />
+            <stop offset="1" stopColor={ROSE_DEEP} />
           </linearGradient>
         </defs>
         <path
@@ -126,7 +128,7 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
           stroke={RIM_BASE}
           strokeWidth="1"
         />
-        <circle cx="14" cy="11" r="3" fill={RIM_BASE} />
+        <circle cx="14" cy="11" r="3" fill={PEACH} />
       </svg>
 
       {/* Three stacked layers: a static gold rim, the turning disc, a static
@@ -136,8 +138,8 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="block w-full">
           <defs>
             <linearGradient id="spin-wheel-rim" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor={TAN} />
-              <stop offset="1" stopColor={TAN} />
+              <stop offset="0" stopColor={ROSE_LIGHT} />
+              <stop offset="1" stopColor={ROSE_DEEP} />
             </linearGradient>
           </defs>
           <circle cx={CENTER} cy={CENTER} r={CENTER - 1} fill={RIM_BASE} />
@@ -160,8 +162,8 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
                 y1={y1}
                 x2={x2}
                 y2={y2}
-                stroke={TAN}
-                strokeOpacity={index % 6 === 0 ? 0.9 : 0.35}
+                stroke={PEACH}
+                strokeOpacity={index % 6 === 0 ? 0.95 : 0.4}
                 strokeWidth="1"
               />
             );
@@ -172,8 +174,9 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
           <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="block size-full">
             <defs>
               <linearGradient id="spin-wheel-gold" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor={TAN} />
-                <stop offset="1" stopColor={TAN} />
+                <stop offset="0" stopColor={ROSE_LIGHT} />
+                <stop offset="0.55" stopColor="#e07e5e" />
+                <stop offset="1" stopColor={ROSE_DEEP} />
               </linearGradient>
             </defs>
             {SPIN_WHEEL.SEGMENTS.map((label, index) => {
@@ -216,7 +219,7 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
           <text
             x={CENTER}
             y={CENTER}
-            fill={TAN}
+            fill={PEACH}
             fontSize="12"
             fontWeight="600"
             textAnchor="middle"

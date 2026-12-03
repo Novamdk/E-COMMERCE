@@ -1,8 +1,17 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
-/** SK palette: argan amber, gold, espresso, sand and cream. */
-const COLOURS = ['#f6ece7', '#ddb59c', '#c89374', '#a9725a', '#8a5a45', '#111111', '#ffffff'];
+/** Classic version: the pop-up's warm nudes. */
+const COLOURS = [
+  '#fbe2d6',
+  '#ffd3b8',
+  '#eeb3a0',
+  '#f6b59a',
+  '#e07e5e',
+  '#c4583a',
+  '#b8754a',
+  '#6e3a2b',
+];
 const PIECES = 140;
 const DURATION_MS = 2400;
 const GRAVITY = 0.32;

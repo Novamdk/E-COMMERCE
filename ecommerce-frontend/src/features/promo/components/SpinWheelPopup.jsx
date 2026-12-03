@@ -20,6 +20,9 @@ import { ARGAN_DUO_CUTOUT } from '@/features/classic';
 const TITLE_ID = 'spin-wheel-title';
 const PROMO = PROMO_CODES[SPIN_WHEEL.PROMO_CODE];
 const LANDED_PAUSE_MS = 1100;
+/** Classic version: the pop-up's buttons in terracotta, so they pop on the cream. */
+const POP_BUTTON =
+  'bg-[#b4502f]! shadow-[0_12px_28px_-12px_rgba(180,80,47,0.75)] hover:bg-[#93401f]!';
 /** How long the party burst stays mounted after the wheel lands. */
 const CONFETTI_MS = 2600;
 
@@ -139,20 +142,24 @@ export function SpinWheelPopup() {
             {/* Classic version: the old site's own pop-up picture, the argan
               shampoo and conditioner, on the site's blush ground instead of
               the dark amber gift photo. */}
-            <div className="bg-surface-sunken absolute inset-0 grid place-items-center p-6 md:p-10">
+            <div className="absolute inset-0 grid place-items-center overflow-hidden bg-gradient-to-br from-[#fde7db] via-[#f7c6ad] to-[#e79a7e] p-6 md:p-10">
+              <span
+                aria-hidden="true"
+                className="absolute aspect-square w-[70%] rounded-full bg-[#fff3ec]/70 blur-2xl"
+              />
               <img
                 src={ARGAN_DUO_CUTOUT}
                 alt="SK Envision Argan Oil Shampoo and Conditioner"
                 loading="lazy"
                 decoding="async"
-                className="max-h-full w-auto object-contain drop-shadow-xl"
+                className="relative max-h-full w-auto object-contain drop-shadow-2xl"
               />
             </div>
           </div>
 
           <div
             data-lenis-prevent
-            className="flex min-h-0 flex-col items-center overflow-y-auto overscroll-contain px-6 pt-8 pb-6 text-center sm:px-10 md:min-h-[34rem] md:justify-center md:py-12"
+            className="flex min-h-0 flex-col items-center overflow-y-auto overscroll-contain bg-[#fff8f4] px-6 pt-8 pb-6 text-center sm:px-10 md:min-h-[34rem] md:justify-center md:py-12"
           >
             <Image
               name="brand-mark"
@@ -166,10 +173,13 @@ export function SpinWheelPopup() {
 
             {isWheelStep && (
               <div className="mt-5 flex w-full flex-col items-center">
-                <p className="text-gold-600 text-[0.6875rem] font-semibold tracking-[0.2em] uppercase">
+                <p className="text-[0.6875rem] font-semibold tracking-[0.2em] text-[#b4502f] uppercase">
                   {t('welcome.eyebrow')}
                 </p>
-                <h2 id={TITLE_ID} className="font-display mt-2 text-3xl tracking-tight uppercase">
+                <h2
+                  id={TITLE_ID}
+                  className="font-display mt-2 text-3xl tracking-tight text-[#3d2019] uppercase"
+                >
                   {t('welcome.spinTitle')}
                 </h2>
                 <p className="text-content-muted mt-2 text-sm">
@@ -194,7 +204,7 @@ export function SpinWheelPopup() {
                 <Button
                   size="lg"
                   isFullWidth
-                  className="mt-7 max-w-xs"
+                  className={cn('mt-7 max-w-xs', POP_BUTTON)}
                   onClick={() => setStep('spinning')}
                   disabled={step !== 'spin'}
                 >
@@ -209,7 +219,7 @@ export function SpinWheelPopup() {
               <form onSubmit={handleClaim} noValidate className="mt-6 w-full max-w-sm">
                 <h2
                   id={TITLE_ID}
-                  className="font-display text-4xl leading-none tracking-tight uppercase sm:text-5xl"
+                  className="font-display text-4xl leading-none tracking-tight text-[#3d2019] uppercase sm:text-5xl"
                 >
                   {t('welcome.offerLine1', { percent: PROMO.value })}
                   <span className="block">{t('welcome.offerLine2')}</span>
@@ -242,7 +252,7 @@ export function SpinWheelPopup() {
                 >
                   {error}
                 </p>
-                <Button type="submit" isFullWidth size="lg" className="mt-2">
+                <Button type="submit" isFullWidth size="lg" className={cn('mt-2', POP_BUTTON)}>
                   {t('welcome.submit')}
                 </Button>
               </form>
@@ -250,11 +260,14 @@ export function SpinWheelPopup() {
 
             {step === 'claimed' && (
               <div className="mt-6 w-full max-w-sm space-y-5">
-                <h2 id={TITLE_ID} className="font-display text-3xl tracking-tight uppercase">
+                <h2
+                  id={TITLE_ID}
+                  className="font-display text-3xl tracking-tight text-[#3d2019] uppercase"
+                >
                   {t('welcome.claimedTitle')}
                 </h2>
-                <p className="bg-surface-sunken text-content rounded-field flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium">
-                  <FiCheck aria-hidden="true" className="text-gold-500 size-4" />
+                <p className="text-content rounded-field flex items-center justify-center gap-2 bg-[#fde7db] px-4 py-3 text-sm font-medium">
+                  <FiCheck aria-hidden="true" className="size-4 text-[#b4502f]" />
                   {t('welcome.applied', { percent: PROMO.value })}
                 </p>
                 <p className="text-content-muted text-sm">
@@ -262,7 +275,7 @@ export function SpinWheelPopup() {
                   <span className="text-content font-semibold tracking-[0.12em]">{PROMO.code}</span>
                   . {t('welcome.codeAfter')}
                 </p>
-                <Button isFullWidth size="lg" onClick={close}>
+                <Button isFullWidth size="lg" onClick={close} className={POP_BUTTON}>
                   {t('welcome.startShopping')}
                 </Button>
               </div>
