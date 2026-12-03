@@ -88,6 +88,14 @@ export const PROMO_CODES = {
     value: 0,
     label: 'Free gift with orders over $100',
   },
+  // Classic version: the old site's newsletter pop-up offer.
+  SKNEWS10: {
+    code: 'SKNEWS10',
+    type: 'percent',
+    value: 10,
+    label: '10% off + free shipping',
+    hasFreeShipping: true,
+  },
   QUIZ15: {
     code: 'QUIZ15',
     type: 'percent',
@@ -125,6 +133,16 @@ export const SPIN_WHEEL = {
   OPEN_DELAY_MS: 8000,
   SPIN_DURATION_S: 5.5,
   FULL_TURNS: 5,
+};
+
+/**
+ * Classic version: the old site's newsletter pop-up. It comes once, a while
+ * after someone closes the spin wheel without signing up, on whatever page
+ * they are on (or on their next visit if they left before then).
+ */
+export const NEWSLETTER_POPUP = {
+  PROMO_CODE: 'SKNEWS10',
+  DELAY_AFTER_WHEEL_MS: 45000,
 };
 
 /* ------------------------------ contact ----------------------------- */
@@ -236,6 +254,7 @@ export const STORAGE_KEYS = {
   ORDERS: 'skenvision.orders.v1',
   CHECKOUT: 'skenvision.checkout.v1',
   SPIN_WHEEL: 'skenvision.spinWheel.v1',
+  NEWSLETTER: 'skenvision.newsletterPopup.v1',
   LANGUAGE: 'skenvision.language.v1',
   AD_OPT_OUT: 'skenvision.adOptOut.v1',
 };

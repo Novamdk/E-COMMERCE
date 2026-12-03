@@ -8,21 +8,22 @@ import { Overlay } from '@/components/ui/Overlay';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import { cn } from '@/lib/cn';
 import { EASE_IN_SOFT, EASE_OUT_SOFT } from '@/lib/motion';
-import { PROMO_CODES, ROUTES, SPIN_WHEEL, STORAGE_KEYS } from '@/lib/constants';
+import { NEWSLETTER_POPUP, PROMO_CODES, ROUTES, SPIN_WHEEL, STORAGE_KEYS } from '@/lib/constants';
 import { email as validateEmail } from '@/lib/validators';
 import { useCart } from '@/features/cart';
 import { useT } from '@/features/i18n';
 import { subscribeEmail } from '@/services/subscribeService';
 import { ConfettiBurst } from './ConfettiBurst';
+import { NewsletterPopup } from './NewsletterPopup';
 import { SpinWheel } from './SpinWheel';
 import { ARGAN_DUO_CUTOUT } from '@/features/classic';
 
 const TITLE_ID = 'spin-wheel-title';
 const PROMO = PROMO_CODES[SPIN_WHEEL.PROMO_CODE];
 const LANDED_PAUSE_MS = 1100;
-/** Classic version: the pop-up's buttons in terracotta, so they pop on the cream. */
+/** Classic version: the pop-up's buttons in bright terracotta, no black. */
 const POP_BUTTON =
-  'bg-[#b4502f]! shadow-[0_12px_28px_-12px_rgba(180,80,47,0.75)] hover:bg-[#93401f]!';
+  'bg-[#c64f2c]! shadow-[0_12px_28px_-12px_rgba(223,100,64,0.8)] hover:bg-[#ad431f]!';
 /** How long the party burst stays mounted after the wheel lands. */
 const CONFETTI_MS = 2600;
 
@@ -52,6 +53,10 @@ export function SpinWheelPopup() {
   const { t } = useT();
   const { applyPromo } = useCart();
   const [hasSeen, setHasSeen] = useLocalStorage(STORAGE_KEYS.SPIN_WHEEL, false);
+  // Classic version: the old site's newsletter pop-up follows the wheel.
+  // null = not due yet, { showAfter } = due from then, { done: true } = seen
+  // or signed up already (the wheel's own sign-up counts).
+  const [newsletter, setNewsletter] = useLocalStorage(STORAGE_KEYS.NEWSLETTER, null);
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState('spin');
   const [email, setEmail] = useState('');
@@ -60,6 +65,13 @@ export function SpinWheelPopup() {
   const wheelRef = useRef(null);
 
   const isCheckout = pathname.startsWith(ROUTES.CHECKOUT);
+
+  // Once the wheel has been closed without signing up, the newsletter offer
+  // is due a little later.
+  useEffect(() => {
+    if (!hasSeen || newsletter != null) return;
+    setNewsletter({ showAfter: Date.now() + NEWSLETTER_POPUP.DELAY_AFTER_WHEEL_MS });
+  }, [hasSeen, newsletter, setNewsletter]);
   const isWheelStep = step === 'spin' || step === 'spinning' || step === 'landed';
 
   // Hold on the stopped wheel for a beat so the 25% under the pointer lands.
@@ -91,6 +103,7 @@ export function SpinWheelPopup() {
   // Any link to ?offer=welcome shows it straight away; closing drops the flag.
   const params = new URLSearchParams(search);
   const isRequested = params.get('offer') === 'welcome';
+  const isNewsletterRequested = params.get('offer') === 'newsletter';
 
   const close = () => {
     setIsOpen(false);
@@ -110,12 +123,28 @@ export function SpinWheelPopup() {
     }
     applyPromo(PROMO.code);
     subscribeEmail({ email: email.trim(), source: 'Spin wheel' });
+    setNewsletter({ done: true });
     setStep('claimed');
+  };
+
+  const closeNewsletter = () => {
+    setNewsletter({ done: true });
+    if (!isNewsletterRequested) return;
+    params.delete('offer');
+    const rest = params.toString();
+    navigate({ pathname, search: rest ? `?${rest}` : '' }, { replace: true });
   };
 
   return (
     <>
       {confettiOrigin && <ConfettiBurst origin={confettiOrigin} />}
+      <NewsletterPopup
+        showAfter={newsletter?.showAfter ?? null}
+        isBlocked={isCheckout || isOpen || isRequested || Boolean(newsletter?.done)}
+        isForced={isNewsletterRequested}
+        onSeen={() => setNewsletter({ done: true })}
+        onClose={closeNewsletter}
+      />
       <Overlay
         isOpen={isOpen || isRequested}
         onClose={close}
@@ -128,7 +157,7 @@ export function SpinWheelPopup() {
           type="button"
           onClick={close}
           aria-label={t('welcome.close')}
-          className="text-content hover:bg-surface-sunken focus-visible:outline-gold-500 absolute top-3 right-3 z-10 grid size-9 place-items-center rounded-full bg-white/90 transition-colors focus-visible:rounded-full"
+          className="focus-visible:outline-gold-500 absolute top-3 right-3 z-10 grid size-9 place-items-center rounded-full bg-white/90 text-[#7a3b26] transition-colors hover:bg-[#ffe2d5] focus-visible:rounded-full"
         >
           <FiX className="size-5" />
         </button>
@@ -142,7 +171,7 @@ export function SpinWheelPopup() {
             {/* Classic version: the old site's own pop-up picture, the argan
               shampoo and conditioner, on the site's blush ground instead of
               the dark amber gift photo. */}
-            <div className="absolute inset-0 grid place-items-center overflow-hidden bg-gradient-to-br from-[#fde7db] via-[#f7c6ad] to-[#e79a7e] p-6 md:p-10">
+            <div className="absolute inset-0 grid place-items-center overflow-hidden bg-gradient-to-br from-[#ffece2] via-[#ffcbb0] to-[#f7a487] p-6 md:p-10">
               <span
                 aria-hidden="true"
                 className="absolute aspect-square w-[70%] rounded-full bg-[#fff3ec]/70 blur-2xl"
@@ -159,7 +188,7 @@ export function SpinWheelPopup() {
 
           <div
             data-lenis-prevent
-            className="flex min-h-0 flex-col items-center overflow-y-auto overscroll-contain bg-[#fff8f4] px-6 pt-8 pb-6 text-center sm:px-10 md:min-h-[34rem] md:justify-center md:py-12"
+            className="flex min-h-0 flex-col items-center overflow-y-auto overscroll-contain bg-[#fff7f2] px-6 pt-8 pb-6 text-center sm:px-10 md:min-h-[34rem] md:justify-center md:py-12"
           >
             <Image
               name="brand-mark"
@@ -173,16 +202,16 @@ export function SpinWheelPopup() {
 
             {isWheelStep && (
               <div className="mt-5 flex w-full flex-col items-center">
-                <p className="text-[0.6875rem] font-semibold tracking-[0.2em] text-[#b4502f] uppercase">
+                <p className="text-[0.6875rem] font-semibold tracking-[0.2em] text-[#c64f2c] uppercase">
                   {t('welcome.eyebrow')}
                 </p>
                 <h2
                   id={TITLE_ID}
-                  className="font-display mt-2 text-3xl tracking-tight text-[#3d2019] uppercase"
+                  className="font-display mt-2 text-3xl tracking-tight text-[#7a3b26] uppercase"
                 >
                   {t('welcome.spinTitle')}
                 </h2>
-                <p className="text-content-muted mt-2 text-sm">
+                <p className="mt-2 text-sm text-[#8a4f3a]">
                   {t('welcome.spinBody', { percent: PROMO.value })}
                 </p>
                 {/* Tapping the wheel itself spins it too, same as the button below.
@@ -219,7 +248,7 @@ export function SpinWheelPopup() {
               <form onSubmit={handleClaim} noValidate className="mt-6 w-full max-w-sm">
                 <h2
                   id={TITLE_ID}
-                  className="font-display text-4xl leading-none tracking-tight text-[#3d2019] uppercase sm:text-5xl"
+                  className="font-display text-4xl leading-none tracking-tight text-[#7a3b26] uppercase sm:text-5xl"
                 >
                   {t('welcome.offerLine1', { percent: PROMO.value })}
                   <span className="block">{t('welcome.offerLine2')}</span>
@@ -262,12 +291,12 @@ export function SpinWheelPopup() {
               <div className="mt-6 w-full max-w-sm space-y-5">
                 <h2
                   id={TITLE_ID}
-                  className="font-display text-3xl tracking-tight text-[#3d2019] uppercase"
+                  className="font-display text-3xl tracking-tight text-[#7a3b26] uppercase"
                 >
                   {t('welcome.claimedTitle')}
                 </h2>
                 <p className="text-content rounded-field flex items-center justify-center gap-2 bg-[#fde7db] px-4 py-3 text-sm font-medium">
-                  <FiCheck aria-hidden="true" className="size-4 text-[#b4502f]" />
+                  <FiCheck aria-hidden="true" className="size-4 text-[#c64f2c]" />
                   {t('welcome.applied', { percent: PROMO.value })}
                 </p>
                 <p className="text-content-muted text-sm">
@@ -285,7 +314,7 @@ export function SpinWheelPopup() {
               <button
                 type="button"
                 onClick={close}
-                className="text-content-subtle hover:text-content mt-4 text-xs underline underline-offset-4"
+                className="mt-4 text-xs text-[#a0614b] underline underline-offset-4 hover:text-[#7a3b26]"
               >
                 {t('welcome.noThanks')}
               </button>

@@ -86,7 +86,7 @@ export function MobileNav({ isOpen, onClose, items }) {
       onClose={onClose}
       title={t('mobileNav.title')}
       titleId={TITLE_ID}
-      side="left"
+      side="right"
       heading={
         <>
           <BrandMark size="sm" onClick={onClose} />

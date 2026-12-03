@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiMail, FiPhone } from 'react-icons/fi';
+import { FiChevronDown, FiMail, FiPhone } from 'react-icons/fi';
 import { SiFacebook, SiInstagram, SiPinterest, SiTiktok } from 'react-icons/si';
 import {
   collectionPath,
@@ -10,6 +11,7 @@ import {
   SOCIAL_LINKS,
 } from '@/lib/constants';
 import { Image } from '@/components/ui/Image';
+import { cn } from '@/lib/cn';
 import { LanguageSelect, useT } from '@/features/i18n';
 import { isPayPalEnabled } from '@/lib/backend';
 import { Container } from './Container';
@@ -22,7 +24,6 @@ const HELP_LINKS = [
   { to: ROUTES.SHIPPING, label: 'footer.shipping' },
   { to: ROUTES.RETURNS, label: 'footer.returns' },
   { to: ROUTES.ORDERS, label: 'footer.orders' },
-  { to: ROUTES.CART, label: 'footer.bag' },
 ];
 
 const COMPANY_LINKS = [
@@ -31,6 +32,10 @@ const COMPANY_LINKS = [
   ...(SHOW_STORE_FINDER ? [{ to: ROUTES.STORES, label: 'nav.findStore' }] : []),
   { to: ROUTES.WISHLIST, label: 'footer.wishlist' },
   { to: ROUTES.SIGN_IN, label: 'footer.signIn' },
+];
+
+/** Classic version: the legal links sit in one small row at the very bottom. */
+const LEGAL_LINKS = [
   { to: ROUTES.PRIVACY, label: 'footer.privacy' },
   { to: ROUTES.TERMS, label: 'footer.terms' },
   { to: ROUTES.ACCESSIBILITY, label: 'footer.accessibility' },
@@ -46,23 +51,65 @@ const SOCIAL_ICONS = {
 };
 
 const COLUMN_HEADING =
-  'mb-5 text-[0.6875rem] font-semibold tracking-[0.16em] text-content-inverse uppercase';
+  'text-[0.6875rem] font-semibold tracking-[0.16em] text-content-inverse uppercase';
 const COLUMN_LINK = 'text-sm text-content-inverse/65 transition-colors hover:text-content-inverse';
+
+/**
+ * Classic version: on phones each link group folds into a tap-to-open row,
+ * so the footer is a few lines instead of a long list. From lg up every
+ * group is an open column, as before.
+ *
+ * @param {object} props
+ * @param {string} props.id
+ * @param {string} props.title
+ * @param {import('react').ReactNode} props.children the group's <li> links
+ */
+function FooterGroup({ id, title, children }) {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <nav aria-labelledby={id} className="border-content-inverse/15 border-b lg:border-0">
+      <h2 id={id} className={COLUMN_HEADING}>
+        <button
+          type="button"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-expanded={isOpen}
+          aria-controls={`${id}-links`}
+          className="flex w-full items-center justify-between py-4 text-left uppercase lg:pointer-events-none lg:mb-5 lg:py-0"
+        >
+          {title}
+          <FiChevronDown
+            aria-hidden="true"
+            className={cn('size-4 transition-transform lg:hidden', isOpen && 'rotate-180')}
+          />
+        </button>
+      </h2>
+      <ul
+        id={`${id}-links`}
+        className={cn(
+          'grid grid-cols-2 gap-x-4 gap-y-3 pb-5 lg:block lg:space-y-3 lg:pb-0',
+          !isOpen && 'hidden',
+        )}
+      >
+        {children}
+      </ul>
+    </nav>
+  );
+}
 
 export function Footer() {
   const { t } = useT();
 
   return (
-    <footer className="bg-surface-inverse text-content-inverse mt-24">
-      <Container width="wide" className="py-16 lg:py-20">
+    <footer className="bg-surface-inverse text-content-inverse mt-16 sm:mt-24">
+      <Container width="wide" className="py-12 lg:py-20">
         <SignUpBand />
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-16">
-          <div className="max-w-sm space-y-6">
+        <div className="mt-10 grid lg:mt-14 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-16">
+          <div className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-5 lg:mb-0 lg:block lg:max-w-sm lg:space-y-6">
             <Link
               to={ROUTES.HOME}
               aria-label="SK Envision — home"
-              className="grid size-32 place-items-center rounded-full bg-white transition-opacity hover:opacity-90 sm:size-40"
+              className="grid size-20 shrink-0 place-items-center rounded-full bg-white transition-opacity hover:opacity-90 sm:size-32 lg:size-40"
             >
               <Image
                 name="brand-mark"
@@ -71,11 +118,11 @@ export function Footer() {
                 ratio="aspect-[400/319]"
                 fit="contain"
                 isTransparent
-                className="w-20 sm:w-24"
+                className="w-12 sm:w-20 lg:w-24"
               />
             </Link>
 
-            <ul aria-label={t('footer.social')} className="flex gap-2 pt-2">
+            <ul aria-label={t('footer.social')} className="flex gap-2 lg:pt-2">
               {SOCIAL_LINKS.map((social) => {
                 const Icon = SOCIAL_ICONS[social.id];
                 return (
@@ -93,43 +140,8 @@ export function Footer() {
                 );
               })}
             </ul>
-          </div>
 
-          <nav aria-labelledby="footer-shop">
-            <h2 id="footer-shop" className={COLUMN_HEADING}>
-              {t('footer.shop')}
-            </h2>
-            <ul className="space-y-3">
-              <li>
-                <Link to={ROUTES.SHOP} className={COLUMN_LINK}>
-                  {t('footer.shopAll')}
-                </Link>
-              </li>
-              {Object.entries(COLLECTIONS).map(([slug, collection]) => (
-                <li key={slug}>
-                  <Link to={collectionPath(slug)} className={COLUMN_LINK}>
-                    {t(collection.title)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-labelledby="footer-help">
-            <h2 id="footer-help" className={COLUMN_HEADING}>
-              {t('footer.help')}
-            </h2>
-            <ul className="space-y-3">
-              {HELP_LINKS.map((link) => (
-                <li key={link.to}>
-                  <Link to={link.to} className={COLUMN_LINK}>
-                    {t(link.label)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <address className="mt-8 space-y-3 not-italic">
+            <address className="flex w-full flex-wrap gap-x-6 gap-y-2 not-italic lg:flex-col lg:gap-3">
               <a href={CONTACT.PHONE_HREF} className={`${COLUMN_LINK} flex items-center gap-2.5`}>
                 <FiPhone aria-hidden="true" className="size-4 shrink-0" />
                 {CONTACT.PHONE}
@@ -142,28 +154,57 @@ export function Footer() {
                 {CONTACT.EMAIL}
               </a>
             </address>
-          </nav>
+          </div>
 
-          <nav aria-labelledby="footer-company">
-            <h2 id="footer-company" className={COLUMN_HEADING}>
-              {t('footer.company')}
-            </h2>
-            <ul className="space-y-3">
-              {COMPANY_LINKS.map((link) => (
+          <FooterGroup id="footer-shop" title={t('footer.shop')}>
+            <li>
+              <Link to={ROUTES.SHOP} className={COLUMN_LINK}>
+                {t('footer.shopAll')}
+              </Link>
+            </li>
+            {Object.entries(COLLECTIONS).map(([slug, collection]) => (
+              <li key={slug}>
+                <Link to={collectionPath(slug)} className={COLUMN_LINK}>
+                  {t(collection.title)}
+                </Link>
+              </li>
+            ))}
+          </FooterGroup>
+
+          <FooterGroup id="footer-help" title={t('footer.help')}>
+            {HELP_LINKS.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} className={COLUMN_LINK}>
+                  {t(link.label)}
+                </Link>
+              </li>
+            ))}
+          </FooterGroup>
+
+          <FooterGroup id="footer-company" title={t('footer.company')}>
+            {COMPANY_LINKS.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} className={COLUMN_LINK}>
+                  {t(link.label)}
+                </Link>
+              </li>
+            ))}
+          </FooterGroup>
+        </div>
+
+        <div className="lg:border-content-inverse/15 mt-8 grid gap-6 lg:mt-16 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12 lg:border-t lg:pt-8">
+          <PaymentMethods />
+          <div className="text-content-inverse/50 space-y-3 text-xs lg:text-right">
+            <LanguageSelect tone="inverse" />
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 lg:justify-end">
+              {LEGAL_LINKS.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className={COLUMN_LINK}>
+                  <Link to={link.to} className="hover:text-content-inverse transition-colors">
                     {t(link.label)}
                   </Link>
                 </li>
               ))}
             </ul>
-          </nav>
-        </div>
-
-        <div className="border-content-inverse/15 mt-16 grid gap-8 border-t pt-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
-          <PaymentMethods />
-          <div className="text-content-inverse/50 space-y-3 text-xs lg:text-right">
-            <LanguageSelect tone="inverse" />
             <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
             {/* Only while checkout is still the demo; gone once PayPal is set up. */}
             {!isPayPalEnabled && <p>{t('footer.demo')}</p>}
