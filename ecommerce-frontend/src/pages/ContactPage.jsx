@@ -73,7 +73,7 @@ export default function ContactPage() {
             help. Reach out to us anytime, and we’ll respond as quickly as possible.
           </p>
 
-          <dl className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <dl className="mt-8 grid max-w-lg gap-3">
             {DETAILS.map((detail) => (
               <div
                 key={detail.label}
