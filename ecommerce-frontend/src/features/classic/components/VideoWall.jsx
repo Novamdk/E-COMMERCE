@@ -38,7 +38,12 @@ export function VideoWall({ videos, title = 'SK Envision in action', className }
           )}
         </div>
       </div>
-      <ul className="mx-auto flex max-w-7xl snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:px-6 lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:px-10">
+      <ul
+        className={cn(
+          'mx-auto flex max-w-7xl snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:px-6 lg:grid lg:gap-4 lg:overflow-visible lg:px-10',
+          videos.length === 6 ? 'lg:grid-cols-6' : 'lg:grid-cols-4',
+        )}
+      >
         {videos.map((src, index) => (
           <li key={src} className="w-[62vw] shrink-0 snap-start sm:w-[36vw] lg:w-auto">
             <video

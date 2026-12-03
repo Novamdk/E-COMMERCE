@@ -1,11 +1,16 @@
 import { FiFeather, FiHeart, FiRefreshCw } from 'react-icons/fi';
 import { Button } from '@/components/ui/Button';
-import { Image } from '@/components/ui/Image';
 import { Container } from '@/components/layout/Container';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { ROUTES } from '@/lib/constants';
 import { useT } from '@/features/i18n';
-import { ABOUT_VIDEOS, LONG_HAIR_PHOTO, PageBanner, VideoWall } from '@/features/classic';
+import {
+  ABOUT_VIDEOS,
+  EYE_CREAM_CUTOUT,
+  LONG_HAIR_PHOTO,
+  PageBanner,
+  VideoWall,
+} from '@/features/classic';
 
 const VALUES = [
   { icon: FiFeather, title: 'Natural Ingredients' },
@@ -19,7 +24,7 @@ const VALUES = [
  * the "Natural Beauty, Real Results" band, the values row and the videos.
  *
  * Changed: the band's old picture carried "91% / 89%" result figures, so it
- * shows the eye cream's own packshot instead; the "Carbon Natural" value is
+ * shows the eye cream bottle on its own instead; the "Carbon Natural" value is
  * left out until SK can back a carbon claim.
  */
 export default function AboutPage() {
@@ -78,13 +83,12 @@ export default function AboutPage() {
       <section aria-labelledby="results-heading" className="bg-surface-sunken py-16 sm:py-24">
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="bg-surface-raised rounded-panel shadow-card p-6">
-            <Image
-              name="retinal-eye-lift-0"
-              alt="SK Envision anti-aging eye cream"
-              sizes="(min-width: 1024px) 36rem, 100vw"
-              ratio="aspect-square"
-              fit="contain"
-              isTransparent
+            <img
+              src={EYE_CREAM_CUTOUT}
+              alt="SK Envision anti-aging morning and night eye cream"
+              loading="lazy"
+              decoding="async"
+              className="mx-auto aspect-square w-full max-w-md object-contain"
             />
           </div>
           <div>
