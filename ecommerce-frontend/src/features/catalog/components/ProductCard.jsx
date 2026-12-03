@@ -54,15 +54,20 @@ export function ProductCard({ product, isPriority = false, isFlush = false }) {
             imgClassName="p-[4%] transition-opacity duration-500 group-hover:opacity-0"
           />
           {hoverImage && (
-            <Image
-              name={hoverImage}
-              alt=""
-              sizes={GRID_SIZES}
-              fit="contain"
-              isTransparent
+            <span
+              aria-hidden="true"
               className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-              imgClassName="p-[4%]"
-            />
+            >
+              <Image
+                name={hoverImage}
+                alt=""
+                sizes={GRID_SIZES}
+                fit="contain"
+                isTransparent
+                className="size-full"
+                imgClassName="p-[4%]"
+              />
+            </span>
           )}
         </Link>
 

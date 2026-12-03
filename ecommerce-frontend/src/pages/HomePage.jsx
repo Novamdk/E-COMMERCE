@@ -65,7 +65,10 @@ export default function HomePage() {
     () => (products.data ?? []).slice(0, BEST_SELLER_COUNT),
     [products.data],
   );
-  const latest = useMemo(() => (products.data ?? []).slice(BEST_SELLER_COUNT), [products.data]);
+  const latest = useMemo(
+    () => (products.data ?? []).slice(BEST_SELLER_COUNT, BEST_SELLER_COUNT + 4),
+    [products.data],
+  );
 
   return (
     <>
