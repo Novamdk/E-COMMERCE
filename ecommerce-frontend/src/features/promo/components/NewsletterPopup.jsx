@@ -83,7 +83,7 @@ export function NewsletterPopup({ showAfter, isBlocked, isForced = false, onSeen
         type="button"
         onClick={close}
         aria-label="Close newsletter offer"
-        className={`absolute top-4 right-4 z-10 grid size-9 place-items-center rounded-full bg-white/90 transition-colors hover:bg-[#ffe2d5] ${INK}`}
+        className={`absolute top-4 right-4 z-10 grid size-9 place-items-center rounded-full bg-white/90 transition-colors hover:bg-[#ffe2d5] focus-visible:rounded-full focus-visible:outline-[#c64f2c] ${INK}`}
       >
         <FiX className="size-5" />
       </button>
