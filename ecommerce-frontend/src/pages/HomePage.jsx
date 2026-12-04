@@ -12,7 +12,6 @@ import {
   OfferMarquee,
   ShopByCategory,
   ShopTheLook,
-  Testimonials,
 } from '@/features/marketing';
 import { RouteFallback } from '@/components/layout/RouteFallback';
 import { ErrorPanel } from '@/components/ui/ErrorPanel';
@@ -29,14 +28,13 @@ import { discountPercent, formatCurrency } from '@/lib/formatCurrency';
 import { useT } from '@/features/i18n';
 import { StoresBand } from '@/features/stores';
 import { JournalSection } from '@/features/journal';
-import { QuizTeaser } from '@/features/quiz';
 
 const FEATURED_COUNT = 8;
 const WELCOME = PROMO_CODES[SPIN_WHEEL.PROMO_CODE];
 
 /**
- * The holiday homepage: the gift-wrap hero, a red offer ticker, gifts, the
- * quiz, the limited-time sets, shoppable video, categories and the journal.
+ * The homepage: SK Envision's own rotating photos, the offer ticker, gifts,
+ * the brand story, the holiday sets, categories and the journal.
  */
 export default function HomePage() {
   const { t, language } = useT();
@@ -112,13 +110,10 @@ export default function HomePage() {
       />
 
       <BrandStory />
-      <QuizTeaser />
       <HolidayPair maxSavings={maxSetSavings} />
       <ShopTheLook products={products.data ?? []} />
       <ShopByCategory />
       <JournalSection />
-      {/* Sample quotes stay off the live site until real reviews are added. */}
-      <Testimonials testimonials={site.testimonials.filter((item) => !item.isPlaceholder)} />
       {SHOW_STORE_FINDER && <StoresBand />}
       <BenefitsStrip benefits={site.benefits} />
     </>

@@ -513,5 +513,35 @@
     "name": "texture-aqua",
     "file": "scripts/source-images/texture-aqua.jpg",
     "kind": "product"
+  },
+  {
+    "name": "hero-slide-1",
+    "file": "scripts/source-images/hero-slide-1.jpg",
+    "kind": "hero"
+  },
+  {
+    "name": "hero-slide-2",
+    "file": "scripts/source-images/hero-slide-2.jpg",
+    "kind": "hero"
+  },
+  {
+    "name": "hero-slide-3",
+    "file": "scripts/source-images/hero-slide-3.jpg",
+    "kind": "hero"
+  },
+  {
+    "name": "hero-slide-4",
+    "file": "scripts/source-images/hero-slide-4.jpg",
+    "kind": "hero"
+  },
+  {
+    "name": "hero-slide-5",
+    "file": "scripts/source-images/hero-slide-5.jpg",
+    "kind": "hero"
+  },
+  {
+    "name": "hero-slide-6",
+    "file": "scripts/source-images/hero-slide-6.jpg",
+    "kind": "hero"
   }
 ]

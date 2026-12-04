@@ -147,6 +147,15 @@ export const vi = {
       finePrint: '*Áp dụng cho đơn hàng đầu tiên. Mỗi khách hàng một mã.',
       cta: 'Đăng ký ngay',
     },
+    heroSlides: {
+      welcome: 'Chào mừng đến với',
+      tagline: 'Chăm sóc tóc và cơ thể tự nhiên',
+      cta: 'Mua ngay',
+      label: 'Ảnh SK Envision',
+      pause: 'Tạm dừng trình chiếu',
+      play: 'Phát trình chiếu',
+      goTo: 'Xem ảnh {index}',
+    },
     bestsellers: {
       eyebrow: 'Được yêu thích nhất',
       title: 'Sản phẩm mới & bán chạy để làm quà',

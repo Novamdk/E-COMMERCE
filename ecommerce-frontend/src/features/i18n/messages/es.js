@@ -149,6 +149,15 @@ export const es = {
       finePrint: '*En tu primer pedido. Un código por cliente.',
       cta: 'Regístrate',
     },
+    heroSlides: {
+      welcome: 'Te damos la bienvenida a',
+      tagline: 'Cuidado natural para el cabello y el cuerpo',
+      cta: 'Comprar ahora',
+      label: 'Fotos de SK Envision',
+      pause: 'Pausar la presentación',
+      play: 'Reproducir la presentación',
+      goTo: 'Mostrar la foto {index}',
+    },
     bestsellers: {
       eyebrow: 'Los favoritos',
       title: 'Novedades y más vendidos para regalar',

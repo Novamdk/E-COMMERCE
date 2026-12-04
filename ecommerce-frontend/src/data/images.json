@@ -1031,5 +1031,58 @@
     "widths": [
       400
     ]
+  },
+  "hero-slide-1": {
+    "width": 1280,
+    "height": 853,
+    "aspect": 1.5006,
+    "widths": [
+      768,
+      1280
+    ]
+  },
+  "hero-slide-2": {
+    "width": 1280,
+    "height": 853,
+    "aspect": 1.5,
+    "widths": [
+      768,
+      1280
+    ]
+  },
+  "hero-slide-3": {
+    "width": 1280,
+    "height": 855,
+    "aspect": 1.4978,
+    "widths": [
+      768,
+      1280
+    ]
+  },
+  "hero-slide-4": {
+    "width": 1280,
+    "height": 853,
+    "aspect": 1.5,
+    "widths": [
+      768,
+      1280
+    ]
+  },
+  "hero-slide-5": {
+    "width": 1280,
+    "height": 853,
+    "aspect": 1.5,
+    "widths": [
+      768,
+      1280
+    ]
+  },
+  "hero-slide-6": {
+    "width": 768,
+    "height": 768,
+    "aspect": 1,
+    "widths": [
+      768
+    ]
   }
 }

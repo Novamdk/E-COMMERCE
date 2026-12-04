@@ -148,6 +148,15 @@ export const fr = {
       finePrint: '*Sur votre première commande. Un code par client.',
       cta: 'Je m’inscris',
     },
+    heroSlides: {
+      welcome: 'Bienvenue chez',
+      tagline: 'Soins naturels pour cheveux et corps',
+      cta: 'Acheter',
+      label: 'Photos SK Envision',
+      pause: 'Mettre le diaporama en pause',
+      play: 'Lancer le diaporama',
+      goTo: 'Afficher la photo {index}',
+    },
     bestsellers: {
       eyebrow: 'Les plus aimés',
       title: 'Nouveautés et best-sellers à offrir',

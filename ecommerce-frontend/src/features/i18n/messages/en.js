@@ -150,6 +150,15 @@ export const en = {
       finePrint: '*On your first order. One code per customer.',
       cta: 'Sign up now',
     },
+    heroSlides: {
+      welcome: 'Welcome to',
+      tagline: 'Natural hair and body care',
+      cta: 'Shop now',
+      label: 'SK Envision photos',
+      pause: 'Pause slideshow',
+      play: 'Play slideshow',
+      goTo: 'Show photo {index}',
+    },
     bestsellers: {
       eyebrow: 'Most loved',
       title: 'New arrivals & bestsellers to gift',
