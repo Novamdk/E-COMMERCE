@@ -37,11 +37,13 @@ function Story({ image, alt, eyebrow, heading, body, isReversed = false }) {
               alt={alt}
               sizes="(min-width: 1024px) 40rem, 100vw"
               ratio="aspect-[4/5]"
+              className="rounded-panel"
             />
           </div>
           <div className="max-w-lg">
             <p className={`${EYEBROW} text-gold-600`}>{eyebrow}</p>
             <h2 className="font-display text-display-sm sm:text-display mt-5">{heading}</h2>
+            <span aria-hidden="true" className="bg-gold-400 mt-6 block h-px w-10" />
             <p className="text-content-muted mt-6 text-lg leading-relaxed">{body}</p>
           </div>
         </div>
@@ -105,8 +107,10 @@ export default function AboutPage() {
       label: t('aboutPage.stats.rating'),
     },
     ratings && {
-      value: numbers.format(Math.floor(ratings.reviews / 1000) * 1000),
-      suffix: '+',
+      value: numbers.format(
+        ratings.reviews >= 1000 ? Math.floor(ratings.reviews / 1000) * 1000 : ratings.reviews,
+      ),
+      suffix: ratings.reviews >= 1000 ? '+' : '',
       label: t('aboutPage.stats.reviews'),
     },
     { value: '100', suffix: '%', label: t('aboutPage.stats.crueltyFree') },
@@ -212,8 +216,9 @@ export default function AboutPage() {
                   alt=""
                   sizes="(min-width: 1024px) 20rem, 50vw"
                   ratio="aspect-square"
+                  className="rounded-card"
                 />
-                <h3 className="mt-5 text-sm font-semibold tracking-[0.14em] uppercase">
+                <h3 className="font-display mt-5 text-xl">
                   {t(`aboutPage.ingredients.${ingredient.id}.name`)}
                 </h3>
                 <p className="text-content-muted mt-2 text-sm leading-relaxed">
@@ -233,11 +238,11 @@ export default function AboutPage() {
           </h2>
           <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {benefits.map((benefit, index) => (
-              <li key={benefit.title} className="border-content/15 border-t pt-6">
+              <li key={benefit.title} className="border-gold-300 border-t pt-6">
                 <span className="text-gold-600 font-display text-sm tabular-nums">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <h3 className="mt-4 text-lg font-medium">{benefit.title}</h3>
+                <h3 className="font-display mt-4 text-xl">{benefit.title}</h3>
                 <p className="text-content-muted mt-2 text-sm leading-relaxed">{benefit.body}</p>
               </li>
             ))}
@@ -246,17 +251,21 @@ export default function AboutPage() {
       </section>
 
       {/* Closing call to action */}
-      <section className="bg-gold-sheen">
-        <Container width="wide" className="py-20 text-center lg:py-24">
-          <h2 className="font-display text-display-sm sm:text-display mx-auto max-w-2xl">
+      <section className="px-4 pb-16 sm:px-6 lg:px-10 lg:pb-24">
+        <Container
+          width="wide"
+          className="bg-surface-inverse text-content-inverse rounded-panel py-16 text-center lg:py-20"
+        >
+          <p className={`${EYEBROW} text-gold-300`}>SK Envision</p>
+          <h2 className="font-display text-display-sm sm:text-display mx-auto mt-4 max-w-2xl">
             {t('aboutPage.ctaTitle')}
           </h2>
-          <p className="text-content-muted mx-auto mt-4 max-w-md">{t('aboutPage.ctaBody')}</p>
+          <p className="text-content-inverse/75 mx-auto mt-4 max-w-md">{t('aboutPage.ctaBody')}</p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button to={quizPath('hair')} size="lg">
+            <Button to={quizPath('hair')} variant="inverse" size="lg">
               {t('aboutPage.ctaQuiz')}
             </Button>
-            <Button to={ROUTES.SHOP} variant="outline" size="lg">
+            <Button to={ROUTES.SHOP} variant="outline-inverse" size="lg">
               {t('nav.shopAll')}
             </Button>
           </div>
