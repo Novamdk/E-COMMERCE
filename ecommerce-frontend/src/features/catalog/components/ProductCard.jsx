@@ -20,9 +20,12 @@ const PACKSHOT = 'p-[3%] mix-blend-multiply';
 
 const GRID_SIZES = '(min-width: 1024px) 25vw, 50vw';
 
-// A compact pill beside the price, as on Olaplex's grid, at every width.
+// SK's own buy button: a filled espresso pill that warms to argan amber.
 const PILL =
-  'relative z-10 inline-flex h-8 shrink-0 items-center justify-center rounded-full border border-content px-3.5 sm:h-9 sm:px-4 text-[0.625rem] sm:text-[0.6875rem] font-semibold tracking-[0.12em] uppercase transition-colors hover:bg-content hover:text-content-inverse disabled:pointer-events-none disabled:opacity-40';
+  'relative z-10 inline-flex h-8 shrink-0 items-center justify-center rounded-full bg-brand-800 px-3.5 sm:h-9 sm:px-4 text-[0.625rem] sm:text-[0.6875rem] font-semibold tracking-[0.12em] uppercase text-content-inverse transition-colors hover:bg-gold-600 disabled:pointer-events-none disabled:opacity-40';
+
+// Tags in SK's amber: a solid one for bestsellers, a soft one for savings.
+const TAG = 'rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold';
 
 /**
  * Catalog tile: packshot on stone, and when the pointer or a finger reaches
@@ -60,7 +63,7 @@ export function ProductCard({ product, isPriority = false, isFlush = false }) {
     <article
       {...pointerHandlers}
       className={cn(
-        'group bg-surface-sunken relative isolate flex h-full flex-col overflow-hidden [-webkit-touch-callout:none]',
+        'group bg-surface-sunken ring-border hover:ring-gold-300 relative isolate flex h-full flex-col overflow-hidden ring-1 transition-shadow [-webkit-touch-callout:none] ring-inset',
         isFlush ? 'p-4 sm:p-6' : 'rounded-card p-4 sm:p-5',
       )}
     >
@@ -94,17 +97,18 @@ export function ProductCard({ product, isPriority = false, isFlush = false }) {
       <div className="flex items-start justify-between gap-2">
         <span className="flex flex-wrap gap-1.5">
           {product.isBestSeller && (
-            <span className="bg-surface-raised rounded-full px-2.5 py-1 text-[0.6875rem] font-medium">
+            <span className={cn(TAG, 'bg-gold-600 text-content-inverse')}>
+              <span aria-hidden="true">✦ </span>
               {t('product.bestseller')}
             </span>
           )}
           {saving > 0 && (
-            <span className="bg-surface-raised rounded-full px-2.5 py-1 text-[0.6875rem] font-medium">
+            <span className={cn(TAG, 'bg-gold-50 text-gold-700 ring-gold-200 ring-1 ring-inset')}>
               {t('product.savings', { percent: saving })}
             </span>
           )}
           {isOutOfStock && (
-            <span className="bg-surface-raised text-content-muted rounded-full px-2.5 py-1 text-[0.6875rem] font-medium">
+            <span className={cn(TAG, 'bg-surface-raised text-content-muted')}>
               {t('product.soldOut')}
             </span>
           )}
@@ -136,6 +140,7 @@ export function ProductCard({ product, isPriority = false, isFlush = false }) {
       </Link>
 
       <div className="mt-5 flex flex-1 flex-col gap-1.5">
+        <span aria-hidden="true" className="bg-gold-400 mb-1 block h-px w-6" />
         <p className="text-gold-600 line-clamp-1 text-[0.6875rem] font-semibold tracking-[0.14em] uppercase">
           {product.subtitle}
         </p>

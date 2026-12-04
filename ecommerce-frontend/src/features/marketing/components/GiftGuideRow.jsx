@@ -48,10 +48,10 @@ export function GiftGuideRow({ id, image, title, products, side = 'left' }) {
         </h2>
       </div>
 
-      <ul className="grid list-none grid-cols-2 content-start gap-1">
+      <ul className="grid list-none grid-cols-2 content-start gap-3">
         {products.map((product) => (
           <li key={product.id} className="h-full">
-            <ProductCard product={product} isFlush />
+            <ProductCard product={product} />
           </li>
         ))}
       </ul>
