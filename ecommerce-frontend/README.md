@@ -186,7 +186,7 @@ tax, total and item count are all derived at render:
 
 **All money is integer minor units (cents).** `price: 3995` renders as `$39.95` through
 `formatCurrency`. This avoids float drift in tax and percentage-discount math. Rates live in
-`lib/constants.js`: free shipping over $75, $6.90 flat below that, 8.25% tax, promo code
+`lib/constants.js`: free shipping over $75, $6.90 flat below that, 8.75% tax, promo code
 `SKGLOW10` for 10% off.
 
 ### Async data
