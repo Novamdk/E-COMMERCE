@@ -32,7 +32,7 @@ export function BrandStory() {
             </p>
             <h2
               id="brand-story-heading"
-              className="font-display text-display-sm sm:text-display mt-4"
+              className="font-display text-display-sm sm:text-display mt-4 font-normal tracking-[-0.02em]"
             >
               {t('aboutPage.title')}
             </h2>

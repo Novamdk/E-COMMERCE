@@ -4,6 +4,7 @@ import { ProductCarousel } from '@/features/catalog';
 import { collectionPath } from '@/lib/constants';
 import { useT } from '@/features/i18n';
 import { SectionHeader } from './SectionHeader';
+import { plainTitle } from './plainTitle';
 
 /**
  * @param {object} props
@@ -35,7 +36,7 @@ export function FeaturedProducts({ products, isLoading, error, onRetry }) {
         <ProductCarousel
           products={products}
           isLoading={isLoading}
-          label={t('home.bestsellers.title')}
+          label={plainTitle(t('home.bestsellers.title'))}
         />
       )}
     </Container>

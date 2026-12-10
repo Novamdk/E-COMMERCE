@@ -160,7 +160,7 @@ export const es = {
     },
     bestsellers: {
       eyebrow: 'Los favoritos',
-      title: 'Novedades y más vendidos para regalar',
+      title: 'Novedades y *más vendidos* para regalar',
       link: 'Ver los más vendidos',
       error: 'No se han podido cargar los más vendidos',
     },

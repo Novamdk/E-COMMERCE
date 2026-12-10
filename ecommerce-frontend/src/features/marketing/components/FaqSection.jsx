@@ -17,7 +17,10 @@ export function FaqSection({ faq }) {
 
   return (
     <Container as="section" aria-labelledby="faq-heading" width="narrow" className="py-20">
-      <h2 id="faq-heading" className="font-display text-display-sm sm:text-display">
+      <h2
+        id="faq-heading"
+        className="font-display text-display-sm sm:text-display font-normal tracking-[-0.02em]"
+      >
         Have questions?
       </h2>
 

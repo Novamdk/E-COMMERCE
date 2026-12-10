@@ -20,7 +20,10 @@ export function ShopByCategory() {
   return (
     <section aria-labelledby="category-heading" className="py-16 lg:py-20">
       <div className="mb-8 flex items-end justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <h2 id="category-heading" className="font-display text-display-sm sm:text-display">
+        <h2
+          id="category-heading"
+          className="font-display text-display-sm sm:text-display font-normal tracking-[-0.02em]"
+        >
           {t('home.categories.title')}
         </h2>
         <Link

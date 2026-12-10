@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/cn';
+import { AccentTitle } from './AccentTitle';
 
 /**
  * The one heading treatment for homepage sections: a small uppercase
@@ -33,8 +34,11 @@ export function SectionHeader({ id, title, eyebrow, link, isInverse = false, cla
             {eyebrow}
           </p>
         )}
-        <h2 id={id} className="font-display text-display-sm sm:text-display">
-          {title}
+        <h2
+          id={id}
+          className="font-display text-display-sm sm:text-display font-normal tracking-[-0.02em]"
+        >
+          <AccentTitle text={title} />
         </h2>
       </div>
       {link && (

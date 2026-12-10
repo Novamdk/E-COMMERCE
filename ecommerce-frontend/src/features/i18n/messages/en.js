@@ -161,7 +161,7 @@ export const en = {
     },
     bestsellers: {
       eyebrow: 'Most loved',
-      title: 'New arrivals & bestsellers to gift',
+      title: 'New arrivals & *bestsellers* to gift',
       link: 'Shop bestsellers',
       error: 'Bestsellers could not load',
     },

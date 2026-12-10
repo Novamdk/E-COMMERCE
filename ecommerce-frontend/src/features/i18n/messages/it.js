@@ -159,7 +159,7 @@ export const it = {
     },
     bestsellers: {
       eyebrow: 'I più amati',
-      title: 'Novità e best seller da regalare',
+      title: 'Novità e *best seller* da regalare',
       link: 'Scopri i best seller',
       error: 'Impossibile caricare i bestseller',
     },

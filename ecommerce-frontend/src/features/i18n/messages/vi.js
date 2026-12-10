@@ -158,7 +158,7 @@ export const vi = {
     },
     bestsellers: {
       eyebrow: 'Được yêu thích nhất',
-      title: 'Sản phẩm mới & bán chạy để làm quà',
+      title: 'Sản phẩm mới & *bán chạy* để làm quà',
       link: 'Mua sản phẩm bán chạy',
       error: 'Không tải được sản phẩm bán chạy',
     },
