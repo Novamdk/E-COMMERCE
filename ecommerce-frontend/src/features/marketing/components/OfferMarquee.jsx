@@ -7,7 +7,7 @@ import { useT } from '@/features/i18n';
 const REPEATS = 4;
 
 /**
- * Deep brown band of offers that scrolls sideways under the hero. The
+ * Chocolate-brown band (John, Dec 10) of offers that scrolls sideways under the hero. The
  * animation is pure CSS (see .animate-marquee), pausable with the button, and
  * the stylesheet stops it entirely for reduced-motion users. Screen readers
  * get the messages once, as a plain list.
@@ -22,7 +22,7 @@ export function OfferMarquee({ messages }) {
   if (messages.length === 0) return null;
 
   return (
-    <section aria-label={t('home.marquee.label')} className="bg-holiday-800 text-content-inverse">
+    <section aria-label={t('home.marquee.label')} className="text-content-inverse bg-[#4f3220]">
       <ul className="sr-only">
         {messages.map((message) => (
           <li key={message}>{message}</li>
