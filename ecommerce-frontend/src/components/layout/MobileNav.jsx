@@ -125,19 +125,19 @@ export function MobileNav({ isOpen, onClose, items }) {
         </ul>
 
         <Link
-          to={quizPath('hair')}
+          to={quizPath('gift')}
           onClick={onClose}
           className="bg-surface-inverse text-content-inverse rounded-card mx-6 mt-8 flex items-stretch overflow-hidden"
         >
           <span className="flex flex-1 flex-col justify-center gap-2 p-5">
-            <span className="font-display text-xl">{t('mobileNav.promoTitle')}</span>
+            <span className="font-display text-xl">{t('giftGuide.quizTitle')}</span>
             <span className="text-gold-300 flex items-center gap-1.5 text-xs font-semibold tracking-[0.14em] uppercase">
-              {t('mobileNav.promoCta')}
+              {t('giftGuide.tickerQuiz')}
               <FiArrowRight aria-hidden="true" className="size-3.5" />
             </span>
           </span>
           <Image
-            name="routine-hair"
+            name="gift-flatlay"
             alt=""
             sizes="8rem"
             ratio="aspect-square"

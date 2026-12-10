@@ -1,5 +1,5 @@
 /**
- * The two quizzes, as data. Every label is a translation key under `quiz.*`.
+ * The gift finder quiz, as data. Every label is a translation key under `quiz.*`.
  * Each step names the side image it shows, and an optional pro tip. Options
  * with an `image` render as round swatches; the rest as text tiles.
  *
@@ -26,80 +26,7 @@ const P = {
   footPeel: '27',
 };
 
-const unique = (ids) => [...new Set(ids)];
-
 export const QUIZZES = {
-  hair: {
-    id: 'hair',
-    title: 'quiz.hair.title',
-    resultsTitle: 'quiz.hair.resultsTitle',
-    steps: [
-      {
-        id: 'type',
-        question: 'quiz.hair.type.question',
-        image: 'routine-hair',
-        options: [
-          { value: 'straight', label: 'quiz.hair.type.straight', image: 'hair-straight' },
-          { value: 'wavy', label: 'quiz.hair.type.wavy', image: 'hair-wavy' },
-          { value: 'curly', label: 'quiz.hair.type.curly', image: 'hair-curly' },
-          { value: 'coily', label: 'quiz.hair.type.coily', image: 'hair-coily' },
-        ],
-      },
-      {
-        id: 'texture',
-        question: 'quiz.hair.texture.question',
-        image: 'category-hair',
-        tip: { title: 'quiz.hair.texture.tipTitle', body: 'quiz.hair.texture.tipBody' },
-        options: [
-          { value: 'fine', label: 'quiz.hair.texture.fine', lines: 1 },
-          { value: 'medium', label: 'quiz.hair.texture.medium', lines: 2 },
-          { value: 'coarse', label: 'quiz.hair.texture.coarse', lines: 3 },
-        ],
-      },
-      {
-        id: 'concern',
-        question: 'quiz.hair.concern.question',
-        image: 'journal-argan-routine',
-        options: [
-          { value: 'dry', label: 'quiz.hair.concern.dry' },
-          { value: 'thinning', label: 'quiz.hair.concern.thinning' },
-          { value: 'colour', label: 'quiz.hair.concern.colour' },
-          { value: 'frizz', label: 'quiz.hair.concern.frizz' },
-        ],
-      },
-      {
-        id: 'styling',
-        question: 'quiz.hair.styling.question',
-        image: 'gift-bestsellers',
-        tip: { title: 'quiz.hair.styling.tipTitle', body: 'quiz.hair.styling.tipBody' },
-        options: [
-          { value: 'airDry', label: 'quiz.hair.styling.airDry' },
-          { value: 'someHeat', label: 'quiz.hair.styling.someHeat' },
-          { value: 'protective', label: 'quiz.hair.styling.protective' },
-          { value: 'dailyHeat', label: 'quiz.hair.styling.dailyHeat' },
-        ],
-      },
-    ],
-    recommend(answers) {
-      const byConcern = {
-        dry: [P.mask],
-        thinning: [P.regrowth],
-        colour: [P.colorShampoo],
-        frizz: [P.mask],
-      };
-      const needsRepair =
-        answers.styling === 'dailyHeat' ||
-        answers.texture === 'coarse' ||
-        answers.type === 'curly' ||
-        answers.type === 'coily';
-      return unique([
-        P.shampooConditioner,
-        ...(byConcern[answers.concern] ?? []),
-        ...(needsRepair ? [P.mask] : [P.regrowth]),
-      ]).slice(0, 3);
-    },
-  },
-
   gift: {
     id: 'gift',
     title: 'quiz.gift.title',

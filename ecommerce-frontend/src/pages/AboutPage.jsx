@@ -262,8 +262,8 @@ export default function AboutPage() {
           </h2>
           <p className="text-content-inverse/75 mx-auto mt-4 max-w-md">{t('aboutPage.ctaBody')}</p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button to={quizPath('hair')} variant="inverse" size="lg">
-              {t('aboutPage.ctaQuiz')}
+            <Button to={quizPath('gift')} variant="inverse" size="lg">
+              {t('giftGuide.tickerQuiz')}
             </Button>
             <Button to={ROUTES.SHOP} variant="outline-inverse" size="lg">
               {t('nav.shopAll')}

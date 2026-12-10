@@ -55,17 +55,14 @@ const SHOP_COLUMNS = [
     links: [
       { to: collectionPath('bestsellers'), label: 'collections.bestsellers' },
       { to: ROUTES.GIFT_GUIDE, label: 'nav.giftGuide', badge: 'nav.new' },
-      { to: quizPath('hair'), label: 'nav.hairQuiz' },
       { to: quizPath('gift'), label: 'nav.giftFinder' },
       { to: WELCOME_OFFER_PATH, label: 'nav.offer' },
     ],
   },
 ];
 
-const QUIZ_LINKS = [
-  { to: quizPath('hair'), label: 'nav.hairQuiz' },
-  { to: quizPath('gift'), label: 'nav.giftFinder' },
-];
+/** The one quiz left: the gift finder (hair quiz removed, Dec 10). */
+const GIFT_FINDER = { to: quizPath('gift'), label: 'nav.giftFinder' };
 
 /** The Learn menu: the brand story and the blog. */
 const LEARN_LINKS = [
@@ -80,7 +77,7 @@ const QUICK_LINKS = [
   { to: ROUTES.SHOP, label: 'nav.shopAll' },
   { to: collectionPath('bestsellers'), label: 'collections.bestsellers' },
   { to: collectionPath('holiday-sets'), label: 'collections.holidaySets' },
-  { to: quizPath('hair'), label: 'nav.hairQuiz' },
+  { to: GIFT_FINDER.to, label: GIFT_FINDER.label },
 ];
 
 const BESTSELLERS = { to: collectionPath('bestsellers'), label: 'collections.bestsellers' };
@@ -159,10 +156,9 @@ export function Header() {
               <NavLink to={BESTSELLERS.to} className={navLinkClass(BESTSELLERS.to)}>
                 {t(BESTSELLERS.label)}
               </NavLink>
-              <MegaMenu
-                label={t('nav.quizzes')}
-                columns={translateColumns([{ heading: 'nav.quizzes', links: QUIZ_LINKS }])}
-              />
+              <NavLink to={GIFT_FINDER.to} className={navLinkClass(GIFT_FINDER.to)}>
+                {t(GIFT_FINDER.label)}
+              </NavLink>
               <MegaMenu
                 label={t('nav.learn')}
                 columns={translateColumns([{ heading: 'nav.learn', links: LEARN_LINKS }])}
@@ -241,7 +237,7 @@ export function Header() {
           { label: t('nav.shopByHairGoal'), links: translateLinks(SHOP_COLUMNS[1].links) },
           { label: t('nav.trending'), links: translateLinks(SHOP_COLUMNS[2].links) },
           { to: BESTSELLERS.to, label: t(BESTSELLERS.label) },
-          { label: t('nav.quizzes'), links: translateLinks(QUIZ_LINKS) },
+          { to: GIFT_FINDER.to, label: t(GIFT_FINDER.label) },
           { to: WELCOME_OFFER_PATH, label: t('nav.offers') },
           {
             label: t('nav.learn'),
