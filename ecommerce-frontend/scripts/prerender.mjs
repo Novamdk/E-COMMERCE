@@ -122,7 +122,7 @@ const nav = `<nav><a href="/">Home</a> · <a href="/shop">Shop all</a> · <a hre
   .map((slug) => `<a href="/collections/${slug}">${esc(t(COLLECTIONS[slug].title))}</a>`)
   .join(
     ' · ',
-  )} · <a href="/quiz/hair">Hair quiz</a> · <a href="/quiz/gift">Gift finder</a> · <a href="/journal">Blog</a> · <a href="/about">About</a>${SHOW_STORE_FINDER ? ' · <a href="/stores">Find a store</a>' : ''} · <a href="/contact">Contact</a> · ${POLICIES.map((policy) => `<a href="${policy.path}">${esc(policy.title)}</a>`).join(' · ')}</nav>`;
+  )} · <a href="/quiz/gift">Gift finder</a> · <a href="/journal">Blog</a> · <a href="/about">About</a>${SHOW_STORE_FINDER ? ' · <a href="/stores">Find a store</a>' : ''} · <a href="/contact">Contact</a> · ${POLICIES.map((policy) => `<a href="${policy.path}">${esc(policy.title)}</a>`).join(' · ')}</nav>`;
 
 /* ------------------------------- pages ------------------------------- */
 
@@ -221,7 +221,7 @@ pages.push({
 <h2>${esc(t('giftGuide.bestsellers'))}</h2>${productList(collectionItems('bestsellers'))}`,
 });
 
-for (const quizId of ['hair', 'gift']) {
+for (const quizId of ['gift']) {
   const title = t(`quiz.${quizId}.title`);
   pages.push({
     path: `/quiz/${quizId}`,
@@ -456,7 +456,6 @@ ${Object.keys(COLLECTIONS)
 
 ## Help choosing
 
-- [Hair quiz](${ORIGIN}/quiz/hair): four questions about hair type, texture, concern and styling, then a recommended routine.
 - [Gift finder](${ORIGIN}/quiz/gift): who the gift is for, what they love and a budget, then gift picks.
 
 ## Store policies
