@@ -1084,5 +1084,32 @@
     "widths": [
       768
     ]
+  },
+  "hair-care-package-trio": {
+    "width": 800,
+    "height": 1000,
+    "aspect": 0.8,
+    "widths": [
+      400,
+      800
+    ]
+  },
+  "eye-cream-packshot": {
+    "width": 800,
+    "height": 1000,
+    "aspect": 0.8,
+    "widths": [
+      400,
+      800
+    ]
+  },
+  "argan-duo-packshot": {
+    "width": 800,
+    "height": 1000,
+    "aspect": 0.8,
+    "widths": [
+      400,
+      800
+    ]
   }
 }

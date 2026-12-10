@@ -267,8 +267,42 @@ const LOCAL_ART = Object.entries({
   'texture-gel': 'product',
   'texture-color': 'product',
   'texture-aqua': 'product',
+  'hair-care-package-trio': 'product', // shampoo, conditioner and mask, from their own photos
+  'eye-cream-packshot': 'product', // box and bottle cut from the eye cream's main photo
+  'argan-duo-packshot': 'product', // shampoo and conditioner, from their own photos
 }).map(([name, kind]) => ({ name, file: `scripts/source-images/${name}.jpg`, kind }));
 for (const e of LOCAL_ART) manifest.push(e);
+
+/**
+ * Galleries rebuilt Dec 10: the old site's photos for these were too small
+ * (247px and 400px) and looked soft, so each now leads with a sharp shot made
+ * from the store's own larger product photos and drops the tiny ones.
+ */
+const GALLERIES = {
+  'hair-care-package': [
+    'hair-care-package-trio',
+    'hair-care-package-0',
+    'argan-shampoo-0',
+    'argan-conditioner-0',
+    'repair-hair-mask-0',
+  ],
+  'retinal-eye-lift': [
+    'eye-cream-packshot',
+    'retinal-eye-lift-0',
+    'retinal-eye-lift-1',
+    'retinal-eye-lift-2',
+    'retinal-eye-lift-3',
+    'retinal-eye-lift-4',
+    'retinal-eye-lift-6',
+  ],
+  'argan-shampoo-conditioner': [
+    'argan-duo-packshot',
+    'argan-shampoo-conditioner-1',
+    'argan-shampoo-conditioner-2',
+    'argan-shampoo-conditioner-3',
+    'argan-shampoo-conditioner-4',
+  ],
+};
 
 /** Category slugs as shoppers see them in links (the source slug made a growth claim). */
 const CATEGORY_SLUGS = { 'eye-lashes-growth-serum': 'lash-brow-serum' };
@@ -311,7 +345,9 @@ const products = rawProducts
       compareAtPrice: regular > price ? regular : null,
       category: catSlug(p.categories[0]?.slug ?? 'uncategorized'),
       categories: p.categories.map((c) => catSlug(c.slug)),
-      images: p.images.map((img) => imageIndex.get(img.src.split('?')[0])).filter(Boolean),
+      images:
+        GALLERIES[o.slug] ??
+        p.images.map((img) => imageIndex.get(img.src.split('?')[0])).filter(Boolean),
       // Stars and counts come only from the reviews moved over from the old
       // site (src/data/reviews.json), never from the old site's totals.
       ...reviewStats(String(p.id)),

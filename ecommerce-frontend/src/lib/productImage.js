@@ -46,8 +46,11 @@ export function getImage(name, options = {}) {
  * Products not listed fall back to their first gallery image.
  */
 const PACKSHOTS = {
-  'hair-care-package': 'hair-care-package-3',
-  'retinal-eye-lift': 'retinal-eye-lift-5',
+  // Dec 10: sharper shots built from the store's own photos (the old site's
+  // versions of these were 247px and 400px wide, so they looked soft).
+  'hair-care-package': 'hair-care-package-trio',
+  'argan-shampoo-conditioner': 'argan-duo-packshot',
+  'retinal-eye-lift': 'eye-cream-packshot',
   'dark-spot-collagen-cream': 'dark-spot-collagen-cream-6',
   'collagen-anti-aging-cream': 'collagen-anti-aging-cream-1',
   'scalp-hair-serum': 'hair-regrowth-serum-3',

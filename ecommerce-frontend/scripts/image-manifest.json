@@ -543,5 +543,20 @@
     "name": "hero-slide-6",
     "file": "scripts/source-images/hero-slide-6.jpg",
     "kind": "hero"
+  },
+  {
+    "name": "hair-care-package-trio",
+    "file": "scripts/source-images/hair-care-package-trio.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "eye-cream-packshot",
+    "file": "scripts/source-images/eye-cream-packshot.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "argan-duo-packshot",
+    "file": "scripts/source-images/argan-duo-packshot.jpg",
+    "kind": "product"
   }
 ]

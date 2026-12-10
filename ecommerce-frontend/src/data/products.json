@@ -48,10 +48,11 @@
       "packages"
     ],
     "images": [
+      "hair-care-package-trio",
       "hair-care-package-0",
-      "hair-care-package-1",
-      "hair-care-package-2",
-      "hair-care-package-3"
+      "argan-shampoo-0",
+      "argan-conditioner-0",
+      "repair-hair-mask-0"
     ],
     "rating": 0,
     "reviewCount": 0,
@@ -79,7 +80,7 @@
       "hair-serum"
     ],
     "images": [
-      "argan-shampoo-conditioner-0",
+      "argan-duo-packshot",
       "argan-shampoo-conditioner-1",
       "argan-shampoo-conditioner-2",
       "argan-shampoo-conditioner-3",
@@ -180,12 +181,12 @@
       "face-lifting-collagen-cream"
     ],
     "images": [
+      "eye-cream-packshot",
       "retinal-eye-lift-0",
       "retinal-eye-lift-1",
       "retinal-eye-lift-2",
       "retinal-eye-lift-3",
       "retinal-eye-lift-4",
-      "retinal-eye-lift-5",
       "retinal-eye-lift-6"
     ],
     "rating": 5.0,
