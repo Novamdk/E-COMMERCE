@@ -26,12 +26,12 @@
     },
     {
       "source": "/product/hair-care-package-deal",
-      "destination": "/shop/hair-care-package",
+      "destination": "/shop/argan-repair-package",
       "permanent": true
     },
     {
       "source": "/product/hair-care-package-deal/",
-      "destination": "/shop/hair-care-package",
+      "destination": "/shop/argan-repair-package",
       "permanent": true
     },
     {

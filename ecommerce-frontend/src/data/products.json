@@ -32,39 +32,6 @@
     "isBestSeller": true
   },
   {
-    "id": "4824",
-    "slug": "hair-care-package",
-    "title": "Hair Care Package Deal",
-    "subtitle": "Complete 3-step routine",
-    "description": "Our complete hair care routine in one order: argan oil shampoo, argan oil conditioner and the protein repair hair mask. Together they cleanse, condition and treat dry or damaged hair, leaving it soft, smooth and easier to manage.\n\nHow to use: wash with the shampoo, then work the conditioner through mid-lengths to ends and rinse. Once a week, use the hair mask in place of the conditioner.",
-    "excerpt": "Shampoo, conditioner and hair mask for a complete at-home routine.",
-    "price": 12900,
-    "compareAtPrice": 22900,
-    "category": "color-shampoo-hair",
-    "categories": [
-      "color-shampoo-hair",
-      "hair-mask",
-      "hair-serum",
-      "packages"
-    ],
-    "images": [
-      "hair-care-package-trio",
-      "hair-care-package-0",
-      "argan-shampoo-0",
-      "argan-conditioner-0",
-      "repair-hair-mask-0"
-    ],
-    "rating": 0,
-    "reviewCount": 0,
-    "stock": 26,
-    "variants": {
-      "sizes": [],
-      "colors": []
-    },
-    "tags": [],
-    "isBestSeller": true
-  },
-  {
     "id": "2628",
     "slug": "argan-shampoo-conditioner",
     "title": "Argan Oil Shampoo & Conditioner Duo",

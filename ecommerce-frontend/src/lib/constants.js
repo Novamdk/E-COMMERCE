@@ -173,7 +173,7 @@ export const COLLECTIONS = {
     title: 'collections.shampooConditioner',
     match: { ids: ['2628', '2621', '26', '1773'] },
   },
-  treatments: { title: 'collections.treatments', match: { ids: ['28', '29', '4824'] } },
+  treatments: { title: 'collections.treatments', match: { ids: ['28', '29', '9001'] } },
   'skin-care': {
     title: 'collections.skinCare',
     match: { ids: ['1958', '1550', '2394', '5091'] },

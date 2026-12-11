@@ -4,7 +4,7 @@
     "slug": "color-shampoo-hair",
     "name": "Hair Color",
     "description": "Refresh your hair colour in the shower.",
-    "count": 8
+    "count": 7
   },
   {
     "id": "37",
@@ -46,20 +46,20 @@
     "slug": "hair-mask",
     "name": "Hair Masks",
     "description": "Deep protein treatments for dry, over-processed hair.",
-    "count": 8
+    "count": 7
   },
   {
     "id": "19",
     "slug": "hair-serum",
     "name": "Hair Serums",
     "description": "Lightweight scalp serums for fuller-looking hair.",
-    "count": 7
+    "count": 6
   },
   {
     "id": "58",
     "slug": "packages",
     "name": "Bundles",
     "description": "Complete routines, bundled in one order.",
-    "count": 4
+    "count": 3
   }
 ]

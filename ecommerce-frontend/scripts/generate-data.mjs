@@ -325,8 +325,15 @@ function reviewStats(id) {
   return { rating: Math.round(average * 10) / 10, reviewCount: list.length };
 }
 
+/**
+ * Old products John removed from the store. They stay in OVERRIDES so their
+ * photos keep the same names, but they are not sold. Dec 11: the Hair Care
+ * Package Deal ($129), replaced by the Argan Repair and Argan Color packages.
+ */
+const REMOVED = new Set([4824]);
+
 const products = rawProducts
-  .filter((p) => OVERRIDES[p.id])
+  .filter((p) => OVERRIDES[p.id] && !REMOVED.has(p.id))
   .map((p) => {
     const o = OVERRIDES[p.id];
     let body = o.description ? o.description.split('\n\n') : paragraphs(p.description);
@@ -366,7 +373,7 @@ const products = rawProducts
           : [],
       },
       tags: (p.tags || []).map((t) => t.slug),
-      isBestSeller: [5091, 4824, 2547].includes(p.id),
+      isBestSeller: [5091, 2547].includes(p.id),
     };
   });
 

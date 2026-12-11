@@ -15,7 +15,7 @@ export const POSTS = [
     image: 'journal-gift-guide',
     date: '2026-11-07',
     readMinutes: 4,
-    products: ['5091', '2547', '4824'],
+    products: ['5091', '2547', '9001'],
     copy: {
       en: {
         title: 'The SK Envision holiday gift guide',
@@ -32,7 +32,7 @@ export const POSTS = [
           },
           {
             heading: 'For great hair days, every day',
-            body: 'The Hair Care Package Deal is a complete three-step routine built around argan oil: shampoo, conditioner and the Protein Repair Hair Mask for a weekly reset.',
+            body: 'The Argan Repair Package is a complete three-step routine built around argan oil: shampoo, conditioner and the Protein Repair Hair Mask for a weekly reset.',
           },
           {
             heading: 'Wrap it in gold',
@@ -55,7 +55,7 @@ export const POSTS = [
           },
           {
             heading: 'Pour de beaux cheveux, chaque jour',
-            body: 'Le Hair Care Package Deal est une routine complète en trois étapes à l’huile d’argan : shampooing, après-shampooing et le Masque réparateur aux protéines.',
+            body: 'Le Pack Réparation Argan est une routine complète en trois étapes à l’huile d’argan : shampooing, après-shampooing et le Masque réparateur aux protéines.',
           },
           {
             heading: 'Emballé d’or',
@@ -78,7 +78,7 @@ export const POSTS = [
           },
           {
             heading: 'Para un pelo increíble cada día',
-            body: 'El Hair Care Package Deal es una rutina completa de tres pasos con aceite de argán: champú, acondicionador y la Mascarilla reparadora de proteínas.',
+            body: 'El Pack Reparador de Argán es una rutina completa de tres pasos con aceite de argán: champú, acondicionador y la Mascarilla reparadora de proteínas.',
           },
           {
             heading: 'Envuelto en oro',
@@ -101,7 +101,7 @@ export const POSTS = [
           },
           {
             heading: 'Per capelli splendidi ogni giorno',
-            body: 'L’Hair Care Package Deal è una routine completa in tre passaggi all’olio di argan: shampoo, balsamo e la Maschera riparatrice alle proteine.',
+            body: 'Il Kit Riparazione Argan è una routine completa in tre passaggi all’olio di argan: shampoo, balsamo e la Maschera riparatrice alle proteine.',
           },
           {
             heading: 'Avvolto nell’oro',
@@ -124,7 +124,7 @@ export const POSTS = [
           },
           {
             heading: 'Cho mái tóc đẹp mỗi ngày',
-            body: 'Bộ chăm sóc tóc ưu đãi là quy trình ba bước với dầu argan: dầu gội, dầu xả và Mặt nạ phục hồi tóc protein để phục hồi mỗi tuần.',
+            body: 'Bộ Phục Hồi Argan là quy trình ba bước với dầu argan: dầu gội, dầu xả và Mặt nạ phục hồi tóc protein để phục hồi mỗi tuần.',
           },
           {
             heading: 'Gói trong sắc vàng',
