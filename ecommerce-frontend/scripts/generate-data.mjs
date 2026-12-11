@@ -267,9 +267,16 @@ const LOCAL_ART = Object.entries({
   'texture-gel': 'product',
   'texture-color': 'product',
   'texture-aqua': 'product',
+  'hero-slide-1': 'hero', // homepage slideshow (Dec 3)
+  'hero-slide-2': 'hero',
+  'hero-slide-3': 'hero',
+  'hero-slide-4': 'hero',
+  'hero-slide-5': 'hero',
+  'hero-slide-6': 'hero',
   'hair-care-package-trio': 'product', // shampoo, conditioner and mask, from their own photos
   'eye-cream-packshot': 'product', // box and bottle cut from the eye cream's main photo
   'argan-duo-packshot': 'product', // shampoo and conditioner, from their own photos
+  'argan-color-duo-packshot': 'product', // shampoo, conditioner and color shampoo, from their own photos
 }).map(([name, kind]) => ({ name, file: `scripts/source-images/${name}.jpg`, kind }));
 for (const e of LOCAL_ART) manifest.push(e);
 
@@ -362,6 +369,54 @@ const products = rawProducts
       isBestSeller: [5091, 4824, 2547].includes(p.id),
     };
   });
+
+/**
+ * Packages John asked for on Dec 11 that the old site never sold, so they have
+ * no WooCommerce source. price is null until the owner sets it: the shop shows
+ * "Price coming soon", they cannot be added to the bag, and the server refuses
+ * them at checkout. Set price (in cents) here when it is decided. No "value"
+ * price or savings tag until the owner can show a real past price.
+ */
+const NEW_PACKAGES = [
+  {
+    id: '9001',
+    slug: 'argan-repair-package',
+    title: 'Argan Repair Package',
+    subtitle: 'Shampoo, conditioner & hair mask',
+    description:
+      'Argan oil shampoo, argan oil conditioner and the protein repair hair mask in one order. Together they cleanse, condition and treat dry or damaged hair, leaving it soft, smooth and easier to manage.\n\nHow to use: wash with the shampoo, then work the conditioner through mid-lengths to ends and rinse. Once or twice a week, use the hair mask in place of the conditioner and leave it on for 5 to 10 minutes.',
+    excerpt: 'Argan oil shampoo and conditioner with the protein repair hair mask.',
+    category: 'packages',
+    categories: ['packages', 'hair-mask'],
+    images: ['hair-care-package-trio', 'argan-duo-packshot', 'repair-hair-mask-0'],
+    colors: [],
+  },
+  {
+    id: '9002',
+    slug: 'argan-color-package',
+    title: 'Argan Color Package',
+    subtitle: 'Shampoo, conditioner & color shampoo',
+    description:
+      'Argan oil shampoo and argan oil conditioner, plus Magic Hair Dye Color Shampoo in the shade you choose. Use the duo for everyday washing and the color shampoo to refresh your color at home.\n\nChoose your shade and follow the instructions that come with your bottle. Results depend on your starting color, how much grey you have and any previous coloring.\n\nBefore every use of the color shampoo, do the allergy (patch) test in the product instructions, even if you have used hair dye before. Wear gloves, keep it away from your eyes, eyebrows and eyelashes, and do not use it on an irritated or broken scalp.',
+    excerpt: 'Argan oil shampoo and conditioner with the color shampoo in your shade.',
+    category: 'packages',
+    categories: ['packages', 'color-shampoo-hair'],
+    images: ['argan-color-duo-packshot', 'argan-duo-packshot', 'color-dye-shampoo-0'],
+    colors: products.find((p) => p.slug === 'color-dye-shampoo')?.variants.colors ?? [],
+  },
+];
+for (const { colors, ...p } of NEW_PACKAGES) {
+  products.push({
+    ...p,
+    price: null,
+    compareAtPrice: null,
+    ...reviewStats(p.id),
+    stock: 20,
+    variants: { sizes: [], colors },
+    tags: [],
+    isBestSeller: false,
+  });
+}
 
 /* ---------------- categories.json ---------------- */
 /** Shopper-facing names; the source names are SEO slugs ("Color Shampoo Hair"). */

@@ -47,7 +47,7 @@ export default function GiftGuidePage() {
         id: 'under-50',
         image: 'category-lashes',
         title: t('giftGuide.under50'),
-        products: data.filter((p) => p.price < UNDER_50).sort(bySaving),
+        products: data.filter((p) => Number.isFinite(p.price) && p.price < UNDER_50).sort(bySaving),
       },
       {
         id: 'bestsellers',

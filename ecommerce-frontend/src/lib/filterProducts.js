@@ -30,16 +30,17 @@ export function filterProducts(products, filters = {}) {
 
   return products.filter((product) => {
     if (category && !product.categories.includes(category)) return false;
-    if (minPrice != null && product.price < minPrice) return false;
-    if (maxPrice != null && product.price > maxPrice) return false;
+    const priced = Number.isFinite(product.price);
+    if (minPrice != null && (!priced || product.price < minPrice)) return false;
+    if (maxPrice != null && (!priced || product.price > maxPrice)) return false;
     if (rating != null && product.rating < rating) return false;
     return matchesSearch(product, term);
   });
 }
 
 const COMPARATORS = {
-  'price-asc': (a, b) => a.price - b.price,
-  'price-desc': (a, b) => b.price - a.price,
+  'price-asc': (a, b) => byPrice(a, b, 1),
+  'price-desc': (a, b) => byPrice(a, b, -1),
   'rating-desc': (a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount,
   'name-asc': (a, b) => a.title.localeCompare(b.title),
   // Best sellers first, then the deepest discounts, then the strongest ratings.
@@ -48,6 +49,14 @@ const COMPARATORS = {
     savingOf(b) - savingOf(a) ||
     b.rating - a.rating,
 };
+
+/** Price order; products without a price yet sort last either way. */
+function byPrice(a, b, direction) {
+  const aPriced = Number.isFinite(a.price);
+  const bPriced = Number.isFinite(b.price);
+  if (aPriced !== bPriced) return aPriced ? -1 : 1;
+  return aPriced ? (a.price - b.price) * direction : 0;
+}
 
 /** @param {object} p @returns {number} absolute saving in cents */
 function savingOf(p) {
@@ -98,7 +107,7 @@ export function relatedTo(product, all, limit) {
     .map((p) => ({
       product: p,
       shared: p.categories.filter((c) => product.categories.includes(c)).length,
-      priceGap: Math.abs(p.price - product.price),
+      priceGap: Math.abs((p.price ?? 0) - (product.price ?? 0)),
     }))
     .filter((entry) => entry.shared > 0)
     .sort((a, b) => b.shared - a.shared || a.priceGap - b.priceGap)

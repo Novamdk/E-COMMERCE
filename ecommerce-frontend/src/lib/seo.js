@@ -77,15 +77,18 @@ export function productLd(product, origin, imagePath) {
         reviewCount: product.reviewCount,
       },
     }),
-    offers: {
-      '@type': 'Offer',
-      url: `${origin}/shop/${product.slug}`,
-      price: money(product.price),
-      priceCurrency: CURRENCY,
-      availability:
-        product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      itemCondition: 'https://schema.org/NewCondition',
-    },
+    // No offer until the product has a price.
+    ...(Number.isFinite(product.price) && {
+      offers: {
+        '@type': 'Offer',
+        url: `${origin}/shop/${product.slug}`,
+        price: money(product.price),
+        priceCurrency: CURRENCY,
+        availability:
+          product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+        itemCondition: 'https://schema.org/NewCondition',
+      },
+    }),
   };
 }
 

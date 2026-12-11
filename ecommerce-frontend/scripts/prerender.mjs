@@ -83,7 +83,7 @@ const t = (key, values = {}) => {
   return raw.replace(/\{(\w+)\}/g, (_, name) => values[name] ?? '');
 };
 
-const money = (cents) => `$${(cents / 100).toFixed(2)}`;
+const money = (cents) => (Number.isFinite(cents) ? `$${(cents / 100).toFixed(2)}` : 'coming soon');
 const biggest = (name) => {
   const meta = images[name];
   return meta ? `/img/${name}-${Math.max(...(meta.widths ?? [meta.width]))}.avif` : undefined;
@@ -217,7 +217,7 @@ pages.push({
   priority: 0.9,
   body: `<h1>${esc(t('giftGuide.title'))}</h1><p>${esc(t('giftGuide.body'))}</p>
 <h2>${esc(t('giftGuide.sets'))}</h2>${productList(collectionItems('holiday-sets'))}
-<h2>${esc(t('giftGuide.under50'))}</h2>${productList(products.filter((p) => p.price < 5000))}
+<h2>${esc(t('giftGuide.under50'))}</h2>${productList(products.filter((p) => Number.isFinite(p.price) && p.price < 5000))}
 <h2>${esc(t('giftGuide.bestsellers'))}</h2>${productList(collectionItems('bestsellers'))}`,
 });
 

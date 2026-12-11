@@ -86,7 +86,7 @@
       "argan-shampoo-conditioner-3",
       "argan-shampoo-conditioner-4"
     ],
-    "rating": 5.0,
+    "rating": 5,
     "reviewCount": 8,
     "stock": 11,
     "variants": {
@@ -155,7 +155,7 @@
       "lash-growth-serum-3",
       "lash-growth-serum-4"
     ],
-    "rating": 5.0,
+    "rating": 5,
     "reviewCount": 9,
     "stock": 20,
     "variants": {
@@ -189,7 +189,7 @@
       "retinal-eye-lift-4",
       "retinal-eye-lift-6"
     ],
-    "rating": 5.0,
+    "rating": 5,
     "reviewCount": 11,
     "stock": 18,
     "variants": {
@@ -223,7 +223,7 @@
       "dark-spot-collagen-cream-5",
       "dark-spot-collagen-cream-6"
     ],
-    "rating": 5.0,
+    "rating": 5,
     "reviewCount": 14,
     "stock": 20,
     "variants": {
@@ -259,7 +259,7 @@
       "color-dye-shampoo-6",
       "color-dye-shampoo-7"
     ],
-    "rating": 5.0,
+    "rating": 5,
     "reviewCount": 25,
     "stock": 24,
     "variants": {
@@ -299,7 +299,7 @@
       "collagen-anti-aging-cream-5",
       "collagen-anti-aging-cream-6"
     ],
-    "rating": 5.0,
+    "rating": 5,
     "reviewCount": 33,
     "stock": 5,
     "variants": {
@@ -332,7 +332,7 @@
       "hair-regrowth-serum-4",
       "hair-regrowth-serum-5"
     ],
-    "rating": 5.0,
+    "rating": 5,
     "reviewCount": 10,
     "stock": 20,
     "variants": {
@@ -369,7 +369,7 @@
       "repair-hair-mask-5",
       "repair-hair-mask-6"
     ],
-    "rating": 5.0,
+    "rating": 5,
     "reviewCount": 17,
     "stock": 10,
     "variants": {
@@ -404,7 +404,7 @@
       "foot-peel-mask-4",
       "foot-peel-mask-5"
     ],
-    "rating": 5.0,
+    "rating": 5,
     "reviewCount": 12,
     "stock": 4,
     "variants": {
@@ -437,7 +437,7 @@
       "argan-shampoo-conditioner-4",
       "argan-conditioner-1"
     ],
-    "rating": 5.0,
+    "rating": 5,
     "reviewCount": 12,
     "stock": 23,
     "variants": {
@@ -446,6 +446,70 @@
         "17 oz"
       ],
       "colors": []
+    },
+    "tags": [],
+    "isBestSeller": false
+  },
+  {
+    "id": "9001",
+    "slug": "argan-repair-package",
+    "title": "Argan Repair Package",
+    "subtitle": "Shampoo, conditioner & hair mask",
+    "description": "Argan oil shampoo, argan oil conditioner and the protein repair hair mask in one order. Together they cleanse, condition and treat dry or damaged hair, leaving it soft, smooth and easier to manage.\n\nHow to use: wash with the shampoo, then work the conditioner through mid-lengths to ends and rinse. Once or twice a week, use the hair mask in place of the conditioner and leave it on for 5 to 10 minutes.",
+    "excerpt": "Argan oil shampoo and conditioner with the protein repair hair mask.",
+    "category": "packages",
+    "categories": [
+      "packages",
+      "hair-mask"
+    ],
+    "images": [
+      "hair-care-package-trio",
+      "argan-duo-packshot",
+      "repair-hair-mask-0"
+    ],
+    "price": null,
+    "compareAtPrice": null,
+    "rating": 0,
+    "reviewCount": 0,
+    "stock": 20,
+    "variants": {
+      "sizes": [],
+      "colors": []
+    },
+    "tags": [],
+    "isBestSeller": false
+  },
+  {
+    "id": "9002",
+    "slug": "argan-color-package",
+    "title": "Argan Color Package",
+    "subtitle": "Shampoo, conditioner & color shampoo",
+    "description": "Argan oil shampoo and argan oil conditioner, plus Magic Hair Dye Color Shampoo in the shade you choose. Use the duo for everyday washing and the color shampoo to refresh your color at home.\n\nChoose your shade and follow the instructions that come with your bottle. Results depend on your starting color, how much grey you have and any previous coloring.\n\nBefore every use of the color shampoo, do the allergy (patch) test in the product instructions, even if you have used hair dye before. Wear gloves, keep it away from your eyes, eyebrows and eyelashes, and do not use it on an irritated or broken scalp.",
+    "excerpt": "Argan oil shampoo and conditioner with the color shampoo in your shade.",
+    "category": "packages",
+    "categories": [
+      "packages",
+      "color-shampoo-hair"
+    ],
+    "images": [
+      "argan-color-duo-packshot",
+      "argan-duo-packshot",
+      "color-dye-shampoo-0"
+    ],
+    "price": null,
+    "compareAtPrice": null,
+    "rating": 0,
+    "reviewCount": 0,
+    "stock": 20,
+    "variants": {
+      "sizes": [],
+      "colors": [
+        "Chestnut Brown",
+        "Black",
+        "Blonde",
+        "Red Wine",
+        "Dark Brown Coffee 25"
+      ]
     },
     "tags": [],
     "isBestSeller": false

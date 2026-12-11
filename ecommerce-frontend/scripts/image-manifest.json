@@ -558,5 +558,10 @@
     "name": "argan-duo-packshot",
     "file": "scripts/source-images/argan-duo-packshot.jpg",
     "kind": "product"
+  },
+  {
+    "name": "argan-color-duo-packshot",
+    "file": "scripts/source-images/argan-color-duo-packshot.jpg",
+    "kind": "product"
   }
 ]

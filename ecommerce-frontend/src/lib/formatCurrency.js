@@ -25,6 +25,14 @@ export function formatCurrency(cents, options = {}) {
 }
 
 /**
+ * Whether a product has a price yet. New products can be listed before the
+ * owner sets one (price: null): they show "Price coming soon" and cannot be
+ * bought until it is set.
+ * @param {{price?: number|null}} product
+ */
+export const hasPrice = (product) => Number.isFinite(product?.price);
+
+/**
  * Percentage saved between a compare-at price and the current price.
  * @param {number} price current price in cents
  * @param {number|null} compareAtPrice original price in cents

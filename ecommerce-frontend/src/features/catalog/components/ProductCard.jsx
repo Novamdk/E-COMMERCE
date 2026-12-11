@@ -3,7 +3,7 @@ import { Image } from '@/components/ui/Image';
 import { Rating } from '@/components/ui/Rating';
 import { cn } from '@/lib/cn';
 import { productPath } from '@/lib/constants';
-import { discountPercent, formatCurrency } from '@/lib/formatCurrency';
+import { discountPercent, formatCurrency, hasPrice } from '@/lib/formatCurrency';
 import { cardImage as getCardImage, primaryImage, textureImage } from '@/lib/productImage';
 import { useCart } from '@/features/cart';
 import { useT } from '@/features/i18n';
@@ -47,6 +47,7 @@ export function ProductCard({ product, isPriority = false, isFlush = false }) {
   const saving = discountPercent(product.price, product.compareAtPrice);
   const hasVariants = product.variants.sizes.length > 0 || product.variants.colors.length > 0;
   const isOutOfStock = product.stock <= 0;
+  const isPriced = hasPrice(product);
   const href = productPath(product.slug);
   const cardImage = getCardImage(product);
   const mainImage = primaryImage(product);
@@ -158,7 +159,7 @@ export function ProductCard({ product, isPriority = false, isFlush = false }) {
         <div className="mt-auto flex items-end justify-between gap-2 pt-3 sm:gap-3">
           <p className="flex min-w-0 flex-col sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2">
             <span className="text-sm font-semibold sm:text-[0.9375rem]">
-              {formatCurrency(product.price)}
+              {isPriced ? formatCurrency(product.price) : t('product.priceSoon')}
             </span>
             {product.compareAtPrice && (
               <span className="text-content-subtle text-xs">
@@ -167,7 +168,7 @@ export function ProductCard({ product, isPriority = false, isFlush = false }) {
             )}
           </p>
 
-          {hasVariants ? (
+          {!isPriced ? null : hasVariants ? (
             <Link to={href} className={PILL}>
               {t('product.select')}
             </Link>

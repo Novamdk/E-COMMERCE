@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { QuantityStepper } from '@/components/ui/QuantityStepper';
 import { Rating } from '@/components/ui/Rating';
 import { FREE_SHIPPING_THRESHOLD, ROUTES, SHOW_STORE_FINDER } from '@/lib/constants';
-import { discountPercent, formatCurrency } from '@/lib/formatCurrency';
+import { discountPercent, formatCurrency, hasPrice } from '@/lib/formatCurrency';
 import { useCart } from '@/features/cart';
 import { useT } from '@/features/i18n';
 import { WishlistToggle } from '@/features/wishlist';
@@ -34,6 +34,7 @@ export function ProductPurchasePanel({ product }) {
 
   const saving = discountPercent(product.price, product.compareAtPrice);
   const isOutOfStock = product.stock <= 0;
+  const isPriced = hasPrice(product);
   const description = product.description.split('\n\n').filter(Boolean);
 
   const handleAddToCart = () => {
@@ -68,7 +69,9 @@ export function ProductPurchasePanel({ product }) {
       </div>
 
       <p className="flex items-baseline gap-2">
-        <span className="text-2xl font-semibold">{formatCurrency(product.price)}</span>
+        <span className="text-2xl font-semibold">
+          {isPriced ? formatCurrency(product.price) : t('product.priceSoon')}
+        </span>
         {product.compareAtPrice && (
           <span className="text-content-subtle text-sm">
             {t('product.value', { price: formatCurrency(product.compareAtPrice) })}
@@ -121,8 +124,17 @@ export function ProductPurchasePanel({ product }) {
           max={Math.max(1, product.stock)}
           label={product.title}
         />
-        <Button size="lg" className="flex-1" disabled={isOutOfStock} onClick={handleAddToCart}>
-          {isOutOfStock ? t('product.soldOut') : t('product.addToCart')}
+        <Button
+          size="lg"
+          className="flex-1"
+          disabled={isOutOfStock || !isPriced}
+          onClick={handleAddToCart}
+        >
+          {!isPriced
+            ? t('product.comingSoon')
+            : isOutOfStock
+              ? t('product.soldOut')
+              : t('product.addToCart')}
         </Button>
       </div>
 

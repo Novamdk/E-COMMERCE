@@ -49,6 +49,9 @@ const PACKSHOTS = {
   // Dec 10: sharper shots built from the store's own photos (the old site's
   // versions of these were 247px and 400px wide, so they looked soft).
   'hair-care-package': 'hair-care-package-trio',
+  // Dec 11 packages, until the owner sends their own photos.
+  'argan-repair-package': 'hair-care-package-trio',
+  'argan-color-package': 'argan-color-duo-packshot',
   'argan-shampoo-conditioner': 'argan-duo-packshot',
   'retinal-eye-lift': 'eye-cream-packshot',
   'dark-spot-collagen-cream': 'dark-spot-collagen-cream-6',
@@ -64,6 +67,8 @@ const PACKSHOTS = {
 const TEXTURES = {
   'dark-spot-beauty-package': 'texture-cream',
   'hair-care-package': 'texture-nude',
+  'argan-repair-package': 'texture-nude',
+  'argan-color-package': 'texture-color',
   'argan-shampoo-conditioner': 'texture-shampoo',
   'argan-shampoo': 'texture-shampoo',
   'argan-conditioner': 'texture-conditioner',

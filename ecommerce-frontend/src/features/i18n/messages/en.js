@@ -109,6 +109,8 @@ export const en = {
     slide: '{index} of {total}',
     savings: '{percent}% savings',
     value: '({price} value)',
+    priceSoon: 'Price coming soon',
+    comingSoon: 'Coming soon',
     select: 'Select',
     add: 'Add',
     addToCart: 'Add to cart',

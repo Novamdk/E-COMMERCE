@@ -143,6 +143,28 @@
         "After shampooing, work through mid-lengths to ends.",
         "Leave on for 1–2 minutes, then rinse."
       ]
+    },
+    "9001": {
+      "benefits": [
+        "Cleanse, condition and repair in one order",
+        "Argan oil for softness and shine",
+        "Protein mask for dry or damaged hair"
+      ],
+      "howToUse": [
+        "Wash with the shampoo, then work the conditioner through mid-lengths to ends and rinse.",
+        "Once or twice a week, swap the conditioner for the hair mask and leave it on for 5–10 minutes."
+      ]
+    },
+    "9002": {
+      "benefits": [
+        "Everyday argan oil shampoo and conditioner",
+        "Color shampoo in the shade you choose",
+        "Refresh your color at home"
+      ],
+      "howToUse": [
+        "Use the shampoo and conditioner for everyday washing.",
+        "Before every use of the color shampoo, do the patch test in its instructions, then follow the directions on the bottle."
+      ]
     }
   },
   "fr": {
@@ -288,6 +310,28 @@
       "howToUse": [
         "Après le shampooing, appliquez des longueurs aux pointes.",
         "Laissez poser 1 à 2 minutes, puis rincez."
+      ]
+    },
+    "9001": {
+      "benefits": [
+        "Nettoyer, démêler et réparer en une seule commande",
+        "L’huile d’argan pour la douceur et la brillance",
+        "Masque protéiné pour cheveux secs ou abîmés"
+      ],
+      "howToUse": [
+        "Lavez avec le shampooing, puis appliquez l’après-shampooing des longueurs aux pointes et rincez.",
+        "Une à deux fois par semaine, remplacez l’après-shampooing par le masque et laissez poser 5 à 10 minutes."
+      ]
+    },
+    "9002": {
+      "benefits": [
+        "Shampooing et après-shampooing à l’huile d’argan au quotidien",
+        "Shampooing colorant dans la nuance de votre choix",
+        "Ravivez votre couleur à la maison"
+      ],
+      "howToUse": [
+        "Utilisez le shampooing et l’après-shampooing pour vos lavages quotidiens.",
+        "Avant chaque utilisation du shampooing colorant, faites le test d’allergie indiqué dans la notice, puis suivez les instructions du flacon."
       ]
     }
   },
@@ -435,6 +479,28 @@
         "Tras el champú, aplica de medios a puntas.",
         "Deja actuar 1–2 minutos y aclara."
       ]
+    },
+    "9001": {
+      "benefits": [
+        "Limpia, acondiciona y repara en un solo pedido",
+        "Aceite de argán para suavidad y brillo",
+        "Mascarilla de proteínas para cabello seco o dañado"
+      ],
+      "howToUse": [
+        "Lava con el champú, luego aplica el acondicionador de medios a puntas y enjuaga.",
+        "Una o dos veces por semana, cambia el acondicionador por la mascarilla y déjala actuar de 5 a 10 minutos."
+      ]
+    },
+    "9002": {
+      "benefits": [
+        "Champú y acondicionador de aceite de argán para cada día",
+        "Champú de color en el tono que elijas",
+        "Renueva tu color en casa"
+      ],
+      "howToUse": [
+        "Usa el champú y el acondicionador para el lavado diario.",
+        "Antes de cada uso del champú de color, haz la prueba de alergia de sus instrucciones y sigue las indicaciones del frasco."
+      ]
     }
   },
   "it": {
@@ -581,6 +647,28 @@
         "Dopo lo shampoo, applica dalle lunghezze alle punte.",
         "Lascia in posa 1–2 minuti, poi risciacqua."
       ]
+    },
+    "9001": {
+      "benefits": [
+        "Detergere, condizionare e riparare in un solo ordine",
+        "Olio di argan per morbidezza e lucentezza",
+        "Maschera proteica per capelli secchi o danneggiati"
+      ],
+      "howToUse": [
+        "Lava con lo shampoo, poi applica il balsamo su lunghezze e punte e risciacqua.",
+        "Una o due volte a settimana, sostituisci il balsamo con la maschera e lasciala in posa 5–10 minuti."
+      ]
+    },
+    "9002": {
+      "benefits": [
+        "Shampoo e balsamo all’olio di argan per ogni giorno",
+        "Shampoo colorante nella tonalità che scegli",
+        "Ravviva il colore a casa"
+      ],
+      "howToUse": [
+        "Usa shampoo e balsamo per il lavaggio quotidiano.",
+        "Prima di ogni uso dello shampoo colorante, fai il test allergico delle istruzioni, poi segui le indicazioni sul flacone."
+      ]
     }
   },
   "vi": {
@@ -716,6 +804,28 @@
     "26": {
       "benefits": ["Gỡ rối và giảm xơ", "Dầu argan cấp ẩm và tạo độ bóng", "Phù hợp mọi loại tóc"],
       "howToUse": ["Sau khi gội, thoa từ thân đến ngọn tóc.", "Để 1–2 phút rồi xả."]
+    },
+    "9001": {
+      "benefits": [
+        "Làm sạch, dưỡng và phục hồi trong một đơn hàng",
+        "Dầu argan cho tóc mềm mượt và bóng",
+        "Mặt nạ protein cho tóc khô hoặc hư tổn"
+      ],
+      "howToUse": [
+        "Gội bằng dầu gội, sau đó thoa dầu xả từ thân đến ngọn tóc rồi xả sạch.",
+        "Một đến hai lần mỗi tuần, thay dầu xả bằng mặt nạ tóc và ủ 5–10 phút."
+      ]
+    },
+    "9002": {
+      "benefits": [
+        "Dầu gội và dầu xả dầu argan dùng hằng ngày",
+        "Dầu gội nhuộm màu theo tông bạn chọn",
+        "Làm mới màu tóc tại nhà"
+      ],
+      "howToUse": [
+        "Dùng dầu gội và dầu xả khi gội đầu hằng ngày.",
+        "Trước mỗi lần dùng dầu gội nhuộm, hãy thử dị ứng theo hướng dẫn, rồi làm theo chỉ dẫn trên chai."
+      ]
     }
   }
 }

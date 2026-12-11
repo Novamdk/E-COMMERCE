@@ -48,6 +48,8 @@ export function CartProvider({ children }) {
   }, [state]);
 
   const addItem = useCallback((product, { size = null, color = null, qty = 1 } = {}) => {
+    // A product without a price yet cannot go in the bag.
+    if (!Number.isFinite(product?.price)) return;
     const action = { type: 'ADD_ITEM', payload: { productId: product.id, size, color, qty } };
     dispatch(action);
     setIsDrawerOpen(true);

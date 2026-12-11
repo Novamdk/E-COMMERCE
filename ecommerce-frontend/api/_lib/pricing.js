@@ -30,6 +30,9 @@ export function priceOrder(items, { promoCode = null, shippingMethodId = 'standa
   const lines = items.map((item) => {
     const product = byId.get(String(item?.productId));
     if (!product) throw new HttpError(422, 'An item in your bag is no longer available.');
+    if (!Number.isFinite(product.price)) {
+      throw new HttpError(422, `${product.title} is not available to buy yet.`);
+    }
     const qty = Math.trunc(Number(item.qty));
     if (!(qty >= 1 && qty <= MAX_QTY))
       throw new HttpError(422, 'Check the quantities in your bag.');

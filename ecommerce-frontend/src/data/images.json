@@ -1111,5 +1111,14 @@
       400,
       800
     ]
+  },
+  "argan-color-duo-packshot": {
+    "width": 800,
+    "height": 1000,
+    "aspect": 0.8,
+    "widths": [
+      400,
+      800
+    ]
   }
 }

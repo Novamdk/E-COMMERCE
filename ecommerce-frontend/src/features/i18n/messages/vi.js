@@ -106,6 +106,8 @@ export const vi = {
     slide: '{index} trên {total}',
     savings: 'Tiết kiệm {percent}%',
     value: '(trị giá {price})',
+    priceSoon: 'Giá sắp có',
+    comingSoon: 'Sắp ra mắt',
     select: 'Chọn',
     add: 'Thêm',
     addToCart: 'Thêm vào giỏ',
