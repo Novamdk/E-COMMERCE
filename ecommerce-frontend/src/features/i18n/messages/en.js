@@ -246,6 +246,8 @@ export const en = {
     codeAfter: 'It comes off at checkout automatically.',
     startShopping: 'Start shopping',
     noThanks: 'No thanks',
+    legal:
+      'By signing up, you agree to receive marketing emails from SK Envision at the email provided. Consent is not a condition of purchase. Unsubscribe anytime. Offer: {percent}% off your first order, one use per customer, excludes shipping and tax.',
   },
   nav: {
     byProduct: 'By product',

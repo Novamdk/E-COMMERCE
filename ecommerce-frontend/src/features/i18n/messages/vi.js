@@ -244,6 +244,8 @@ export const vi = {
     codeAfter: 'Mã sẽ tự động được trừ khi thanh toán.',
     startShopping: 'Bắt đầu mua sắm',
     noThanks: 'Không, cảm ơn',
+    legal:
+      'Khi đăng ký, bạn đồng ý nhận email tiếp thị từ SK Envision tại địa chỉ email đã cung cấp. Việc đồng ý không phải là điều kiện để mua hàng. Có thể hủy đăng ký bất cứ lúc nào. Ưu đãi: giảm {percent}% cho đơn hàng đầu tiên, mỗi khách dùng một lần, không áp dụng cho phí vận chuyển và thuế.',
   },
   nav: {
     byProduct: 'Theo sản phẩm',

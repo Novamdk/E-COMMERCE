@@ -244,6 +244,8 @@ export const it = {
     codeAfter: 'Lo sconto si applica automaticamente al pagamento.',
     startShopping: 'Inizia lo shopping',
     noThanks: 'No, grazie',
+    legal:
+      'Iscrivendoti accetti di ricevere email di marketing da SK Envision all’indirizzo indicato. Il consenso non è una condizione di acquisto. Puoi annullare l’iscrizione in qualsiasi momento. Offerta: {percent}% di sconto sul primo ordine, un utilizzo per cliente, spedizione e tasse escluse.',
   },
   nav: {
     byProduct: 'Per prodotto',

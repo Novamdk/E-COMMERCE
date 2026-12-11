@@ -246,6 +246,8 @@ export const es = {
     codeAfter: 'Se descuenta automáticamente al pagar.',
     startShopping: 'Empezar a comprar',
     noThanks: 'No, gracias',
+    legal:
+      'Al registrarte, aceptas recibir correos de marketing de SK Envision en el correo indicado. El consentimiento no es una condición de compra. Puedes darte de baja cuando quieras. Oferta: {percent} % de descuento en tu primer pedido, un uso por cliente, sin incluir envío ni impuestos.',
   },
   nav: {
     byProduct: 'Por producto',

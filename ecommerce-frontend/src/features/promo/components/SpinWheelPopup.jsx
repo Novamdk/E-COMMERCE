@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FiCheck, FiX } from 'react-icons/fi';
 import { Button } from '@/components/ui/Button';
 import { Image } from '@/components/ui/Image';
@@ -241,6 +241,18 @@ export function SpinWheelPopup() {
                 <Button type="submit" isFullWidth size="lg" className="mt-2">
                   {t('welcome.submit')}
                 </Button>
+                {/* Consent and offer terms at the point of sign-up (CAN-SPAM, CCPA
+                    notice at collection and financial-incentive notice). */}
+                <p className="text-content-muted mt-3 text-left text-[0.6875rem] leading-snug">
+                  {t('welcome.legal', { percent: PROMO.value })}{' '}
+                  <Link to={ROUTES.TERMS} onClick={close} className="text-content underline">
+                    {t('footer.terms')}
+                  </Link>
+                  {' · '}
+                  <Link to={ROUTES.PRIVACY} onClick={close} className="text-content underline">
+                    {t('footer.privacy')}
+                  </Link>
+                </p>
               </form>
             )}
 

@@ -1,7 +1,9 @@
 import { FiEdit2 } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import { Image } from '@/components/ui/Image';
-import { SHIPPING_METHODS } from '@/lib/constants';
+import { RETURN_WINDOW_DAYS } from '@/data/policies';
+import { ROUTES, SHIPPING_METHODS } from '@/lib/constants';
 import { formatCurrency } from '@/lib/formatCurrency';
 import { lineTotal } from '@/lib/calculateTotals';
 import { primaryImage } from '@/lib/productImage';
@@ -25,6 +27,37 @@ function ReviewCard({ title, onEdit, children }) {
       </div>
       {children}
     </section>
+  );
+}
+
+/** Links open in a new tab so the shopper does not lose their place in checkout. */
+function PolicyLink({ to, children }) {
+  return (
+    <Link
+      to={to}
+      target="_blank"
+      rel="noopener"
+      className="text-content underline underline-offset-2 hover:no-underline"
+    >
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </Link>
+  );
+}
+
+/**
+ * Shown right above the pay buttons, so the Terms and policies are presented
+ * before the shopper pays, not only in the footer.
+ */
+function OrderTermsNotice() {
+  return (
+    <p className="text-content-muted text-xs leading-relaxed">
+      By placing your order, you agree to our <PolicyLink to={ROUTES.TERMS}>Terms</PolicyLink> and
+      acknowledge our <PolicyLink to={ROUTES.PRIVACY}>Privacy Notice</PolicyLink>. Unopened products
+      can be returned within {RETURN_WINDOW_DAYS} days of delivery; see our{' '}
+      <PolicyLink to={ROUTES.RETURNS}>Returns</PolicyLink> and{' '}
+      <PolicyLink to={ROUTES.SHIPPING}>Shipping</PolicyLink> policies.
+    </p>
   );
 }
 
@@ -139,6 +172,9 @@ export function ReviewStep({
             </h3>
             <p className="text-sm font-medium tabular-nums">{formatCurrency(totals.total)}</p>
           </div>
+          <div className="mb-4">
+            <OrderTermsNotice />
+          </div>
           {paySlot}
           <button
             type="button"
@@ -149,20 +185,23 @@ export function ReviewStep({
           </button>
         </section>
       ) : (
-        <div className="flex flex-col gap-2 sm:flex-row-reverse">
-          <Button
-            size="lg"
-            className="sm:flex-1"
-            isLoading={isPlacing}
-            disabled={lines.length === 0}
-            onClick={onPlaceOrder}
-          >
-            Place order · {formatCurrency(totals.total)}
-          </Button>
-          <Button variant="ghost" size="lg" onClick={() => onEditStep('payment')}>
-            Back to payment
-          </Button>
-        </div>
+        <>
+          <OrderTermsNotice />
+          <div className="flex flex-col gap-2 sm:flex-row-reverse">
+            <Button
+              size="lg"
+              className="sm:flex-1"
+              isLoading={isPlacing}
+              disabled={lines.length === 0}
+              onClick={onPlaceOrder}
+            >
+              Place order · {formatCurrency(totals.total)}
+            </Button>
+            <Button variant="ghost" size="lg" onClick={() => onEditStep('payment')}>
+              Back to payment
+            </Button>
+          </div>
+        </>
       )}
     </div>
   );

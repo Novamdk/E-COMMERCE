@@ -427,48 +427,9 @@ const content = {
     body2:
       'We believe in clean beauty that supports healthy skin, stronger hair, and everyday confidence while respecting nature.',
   },
-  testimonials: [
-    {
-      id: 't1',
-      quote:
-        'Amazing shampoo and conditioner. I tried it for the first time with my hair and it really works — makes my hair soft and shiny, with my curls defined.',
-      name: 'Verified customer',
-      meta: 'Argan Oil Shampoo & Conditioner Duo',
-      rating: 5,
-      // Placeholder until real reviews are supplied; the UI tags these.
-      isPlaceholder: true,
-    },
-    {
-      id: 't2',
-      quote:
-        'I love this stuff. It is part of my routine every time I style my hair. I have thick, frizzy hair that soaks up product, but a little goes a long way — the first bottle lasted me five months.',
-      name: 'Verified customer',
-      meta: 'Organic Scalp & Hair Serum',
-      rating: 5,
-      // Placeholder until real reviews are supplied; the UI tags these.
-      isPlaceholder: true,
-    },
-    {
-      id: 't3',
-      quote:
-        'Moroccan argan oil hair mask for dry damaged hair — nourishing, hydrating and a must-have. My hair feels completely different after two uses.',
-      name: 'Verified customer',
-      meta: 'Protein Repair Hair Mask',
-      rating: 5,
-      // Placeholder until real reviews are supplied; the UI tags these.
-      isPlaceholder: true,
-    },
-    {
-      id: 't4',
-      quote:
-        'The dark spot cream is the only thing that has visibly evened out my skin tone. Six weeks in and the difference around my cheeks is obvious.',
-      name: 'Verified customer',
-      meta: 'Dark Spot Collagen Cream',
-      rating: 5,
-      // Placeholder until real reviews are supplied; the UI tags these.
-      isPlaceholder: true,
-    },
-  ],
+  // No sample testimonials: made-up quotes must never be published (FTC rule
+  // on fake reviews). Add real customer quotes here only with their consent.
+  testimonials: [],
   faq: [
     {
       q: 'Are your products really all natural?',
@@ -488,7 +449,7 @@ const content = {
     },
     {
       q: 'Do you ship internationally?',
-      a: 'Yes. Domestic orders over $75 ship free. International rates are calculated at checkout based on destination and weight.',
+      a: 'Not yet. We ship within the United States only, and orders over $75 ship free.',
     },
   ],
   benefits: [

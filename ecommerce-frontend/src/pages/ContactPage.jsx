@@ -140,15 +140,15 @@ export default function ContactPage() {
 
         <aside className="rounded-panel border-border bg-surface-raised h-fit border p-6">
           <h2 className="font-display text-xl">Other ways to reach us</h2>
-          <dl className="mt-5 space-y-5">
+          <ul className="mt-5 space-y-5">
             {DETAILS.map((detail) => (
-              <div key={detail.label} className="flex gap-3">
+              <li key={detail.label} className="flex gap-3">
                 <span className="bg-surface-brand text-brand-700 grid size-9 shrink-0 place-items-center rounded-full">
                   <detail.icon aria-hidden="true" className="size-4" />
                 </span>
                 <div>
-                  <dt className="text-content-subtle text-xs">{detail.label}</dt>
-                  <dd className="text-sm font-medium break-words">
+                  <p className="text-content-subtle text-xs">{detail.label}</p>
+                  <p className="text-sm font-medium break-words">
                     {detail.href ? (
                       <a href={detail.href} className="hover:underline">
                         {detail.value}
@@ -156,11 +156,11 @@ export default function ContactPage() {
                     ) : (
                       detail.value
                     )}
-                  </dd>
+                  </p>
                 </div>
-              </div>
+              </li>
             ))}
-          </dl>
+          </ul>
         </aside>
       </div>
     </PageShell>

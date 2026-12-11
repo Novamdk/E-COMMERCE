@@ -215,7 +215,7 @@ export function Header() {
                   className={cn(
                     'flex h-8 items-center rounded-full border px-4 text-[0.8125rem] whitespace-nowrap',
                     link.isHoliday
-                      ? 'border-holiday-600 text-holiday-600'
+                      ? 'border-holiday-600 text-holiday-700'
                       : 'border-content/25 text-content',
                   )}
                 >
