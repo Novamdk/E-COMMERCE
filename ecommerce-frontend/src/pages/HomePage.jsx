@@ -109,9 +109,10 @@ export default function HomePage() {
         onRetry={products.refetch}
       />
 
-      <BrandStory />
       <HolidayPair maxSavings={maxSetSavings} />
       <ShopTheLook products={products.data ?? []} />
+      {/* John, Dec 11: the brand story sits between the gift cards and the categories. */}
+      <BrandStory />
       <ShopByCategory />
       <JournalSection />
       {SHOW_STORE_FINDER && <StoresBand />}
