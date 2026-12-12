@@ -1,5 +1,6 @@
+import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiMail, FiPhone } from 'react-icons/fi';
+import { FiMail, FiMinus, FiPhone, FiPlus } from 'react-icons/fi';
 import { SiFacebook, SiInstagram, SiPinterest, SiTiktok } from 'react-icons/si';
 import {
   collectionPath,
@@ -9,6 +10,7 @@ import {
   SHOW_STORE_FINDER,
   SOCIAL_LINKS,
 } from '@/lib/constants';
+import { cn } from '@/lib/cn';
 import { Image } from '@/components/ui/Image';
 import { LanguageSelect, useT } from '@/features/i18n';
 import { isPayPalEnabled } from '@/lib/backend';
@@ -25,16 +27,21 @@ const HELP_LINKS = [
   { to: ROUTES.CART, label: 'footer.bag' },
 ];
 
+/** Shown in the Company column on desktop, and always visible at the bottom on phones. */
+const LEGAL_LINKS = [
+  { to: ROUTES.PRIVACY, label: 'footer.privacy', isLegal: true },
+  { to: ROUTES.TERMS, label: 'footer.terms', isLegal: true },
+  { to: ROUTES.ACCESSIBILITY, label: 'footer.accessibility', isLegal: true },
+  // Required by California law while the ad tags count as sharing.
+  { to: `${ROUTES.PRIVACY}#choices`, label: 'footer.privacyChoices', isLegal: true },
+];
+
 const COMPANY_LINKS = [
   { to: ROUTES.ABOUT, label: 'footer.story' },
   ...(SHOW_STORE_FINDER ? [{ to: ROUTES.STORES, label: 'nav.findStore' }] : []),
   { to: ROUTES.WISHLIST, label: 'footer.wishlist' },
   { to: ROUTES.SIGN_IN, label: 'footer.signIn' },
-  { to: ROUTES.PRIVACY, label: 'footer.privacy' },
-  { to: ROUTES.TERMS, label: 'footer.terms' },
-  { to: ROUTES.ACCESSIBILITY, label: 'footer.accessibility' },
-  // Required by California law while the ad tags count as sharing.
-  { to: `${ROUTES.PRIVACY}#choices`, label: 'footer.privacyChoices' },
+  ...LEGAL_LINKS,
 ];
 
 const SOCIAL_ICONS = {
@@ -48,20 +55,56 @@ const COLUMN_HEADING =
   'mb-5 text-[0.6875rem] font-semibold tracking-[0.16em] text-content-inverse uppercase';
 const COLUMN_LINK = 'text-sm text-content-inverse/65 transition-colors hover:text-content-inverse';
 
+/**
+ * One link column. Desktop shows the heading and list as before; phones and
+ * tablets get a tap-to-open row so the footer stays short.
+ */
+function FooterColumn({ title, children }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const id = useId();
+  const headingId = `${id}-heading`;
+  const panelId = `${id}-panel`;
+
+  return (
+    <nav aria-labelledby={headingId} className="border-content-inverse/15 border-b lg:border-0">
+      <h2 id={headingId} className={cn(COLUMN_HEADING, 'hidden lg:block')}>
+        {title}
+      </h2>
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={panelId}
+        onClick={() => setIsOpen((open) => !open)}
+        className="text-content-inverse flex w-full items-center justify-between py-4 text-left text-[0.6875rem] font-semibold tracking-[0.16em] uppercase lg:hidden"
+      >
+        {title}
+        {isOpen ? (
+          <FiMinus aria-hidden="true" className="size-4" />
+        ) : (
+          <FiPlus aria-hidden="true" className="size-4" />
+        )}
+      </button>
+      <div id={panelId} className={cn('pb-6 lg:block lg:pb-0', !isOpen && 'hidden')}>
+        {children}
+      </div>
+    </nav>
+  );
+}
+
 export function Footer() {
   const { t } = useT();
 
   return (
     <footer className="bg-surface-inverse text-content-inverse mt-24">
-      <Container width="wide" className="py-16 lg:py-20">
+      <Container width="wide" className="py-12 sm:py-16 lg:py-20">
         <SignUpBand />
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-16">
-          <div className="max-w-sm space-y-6">
+        <div className="mt-10 grid lg:mt-14 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-16">
+          <div className="border-content-inverse/15 flex items-center justify-between gap-4 border-b pb-8 lg:block lg:max-w-sm lg:space-y-6 lg:border-0 lg:pb-0">
             <Link
               to={ROUTES.HOME}
               aria-label="SK Envision — home"
-              className="grid size-32 place-items-center rounded-full bg-white transition-opacity hover:opacity-90 sm:size-40"
+              className="grid size-20 shrink-0 place-items-center rounded-full bg-white transition-opacity hover:opacity-90 sm:size-24 lg:size-40"
             >
               <Image
                 name="brand-mark"
@@ -70,11 +113,11 @@ export function Footer() {
                 ratio="aspect-[400/319]"
                 fit="contain"
                 isTransparent
-                className="w-20 sm:w-24"
+                className="w-12 sm:w-14 lg:w-24"
               />
             </Link>
 
-            <ul aria-label={t('footer.social')} className="flex gap-2 pt-2">
+            <ul aria-label={t('footer.social')} className="flex gap-2 lg:pt-2">
               {SOCIAL_LINKS.map((social) => {
                 const Icon = SOCIAL_ICONS[social.id];
                 return (
@@ -94,10 +137,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <nav aria-labelledby="footer-shop">
-            <h2 id="footer-shop" className={COLUMN_HEADING}>
-              {t('footer.shop')}
-            </h2>
+          <FooterColumn title={t('footer.shop')}>
             <ul className="space-y-3">
               <li>
                 <Link to={ROUTES.SHOP} className={COLUMN_LINK}>
@@ -112,12 +152,9 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </nav>
+          </FooterColumn>
 
-          <nav aria-labelledby="footer-help">
-            <h2 id="footer-help" className={COLUMN_HEADING}>
-              {t('footer.help')}
-            </h2>
+          <FooterColumn title={t('footer.help')}>
             <ul className="space-y-3">
               {HELP_LINKS.map((link) => (
                 <li key={link.to}>
@@ -128,7 +165,7 @@ export function Footer() {
               ))}
             </ul>
 
-            <address className="mt-8 space-y-3 not-italic">
+            <address className="mt-6 space-y-3 not-italic lg:mt-8">
               <a href={CONTACT.PHONE_HREF} className={`${COLUMN_LINK} flex items-center gap-2.5`}>
                 <FiPhone aria-hidden="true" className="size-4 shrink-0" />
                 {CONTACT.PHONE}
@@ -141,25 +178,37 @@ export function Footer() {
                 {CONTACT.EMAIL}
               </a>
             </address>
-          </nav>
+          </FooterColumn>
 
-          <nav aria-labelledby="footer-company">
-            <h2 id="footer-company" className={COLUMN_HEADING}>
-              {t('footer.company')}
-            </h2>
+          <FooterColumn title={t('footer.company')}>
             <ul className="space-y-3">
               {COMPANY_LINKS.map((link) => (
-                <li key={link.to}>
+                // Legal links sit in the always-visible row below on phones.
+                <li key={link.to} className={cn(link.isLegal && 'hidden lg:block')}>
                   <Link to={link.to} className={COLUMN_LINK}>
                     {t(link.label)}
                   </Link>
                 </li>
               ))}
             </ul>
-          </nav>
+          </FooterColumn>
         </div>
 
-        <div className="border-content-inverse/15 mt-16 grid gap-8 border-t pt-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
+        {/* Phones and tablets: the legal links stay visible, never tucked away. */}
+        <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 lg:hidden">
+          {LEGAL_LINKS.map((link) => (
+            <li key={link.to}>
+              <Link
+                to={link.to}
+                className="text-content-inverse/65 hover:text-content-inverse text-xs underline-offset-4 transition-colors hover:underline"
+              >
+                {t(link.label)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <div className="border-content-inverse/15 mt-8 grid gap-6 border-t pt-8 lg:mt-16 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
           <PaymentMethods />
           <div className="text-content-inverse/50 space-y-3 text-xs lg:text-right">
             <LanguageSelect tone="inverse" />

@@ -124,14 +124,6 @@ export function Header() {
         <Container width="wide">
           <div className="flex h-[4.5rem] items-center gap-3 lg:h-24 lg:gap-10 xl:gap-14">
             <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={() => setIsMobileNavOpen(true)}
-                aria-label={t('header.openMenu')}
-                className={cn(ICON_LINK, '-ml-2 lg:hidden')}
-              >
-                <FiMenu aria-hidden="true" className="size-5" />
-              </button>
               <BrandMark />
             </div>
 
@@ -195,6 +187,16 @@ export function Header() {
               </Link>
 
               <CartBadge />
+
+              {/* Phones and tablets: the menu sits at the right, beside the bag. */}
+              <button
+                type="button"
+                onClick={() => setIsMobileNavOpen(true)}
+                aria-label={t('header.openMenu')}
+                className={cn(ICON_LINK, 'lg:hidden')}
+              >
+                <FiMenu aria-hidden="true" className="size-5" />
+              </button>
             </div>
           </div>
         </Container>
