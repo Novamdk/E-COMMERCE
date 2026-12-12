@@ -11,7 +11,7 @@ import { useAsync } from '@/hooks/useAsync';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { FREE_SHIPPING_THRESHOLD, PROMO_CODES, ROUTES, SPIN_WHEEL } from '@/lib/constants';
 import { discountPercent, formatCurrency } from '@/lib/formatCurrency';
-import { primaryImage, textureImage } from '@/lib/productImage';
+import { primaryImage } from '@/lib/productImage';
 import { breadcrumbLd, productLd } from '@/lib/seo';
 import { trackViewedProduct } from '@/lib/klaviyo';
 import { adViewItem } from '@/lib/adTags';
@@ -114,9 +114,8 @@ export default function ProductDetailPage() {
     );
   }
 
-  // The texture swatch from the collection hover becomes the last view.
-  const texture = textureImage(product);
-  const images = texture ? [...product.images, texture] : product.images;
+  // Product photos only: the texture swatches stay on the shop-card hover (John, Dec 11).
+  const { images } = product;
 
   const saving = discountPercent(product.price, product.compareAtPrice);
   const ticker = [
