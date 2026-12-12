@@ -10,23 +10,25 @@ const SLICE = 360 / SPIN_WHEEL.SEGMENTS.length;
 const TICKS = 48;
 
 /**
- * SK argan amber palette (same as the emails): espresso, walnut, amber, sand and cream, with
- * the gold gradient kept for the winning slice. Light and dark slices
- * alternate so every prize label has strong contrast. Literal colours on
- * purpose: the pop-up sits outside any page theme, and this is artwork.
+ * Warm "sunset" palette built around SK's argan amber: blush, plum, mustard,
+ * terracotta, wine, dusty rose and cocoa, with the gold gradient kept for
+ * the winning slice. Colourful but all in one warm family, so it never reads
+ * as a rainbow. Light and dark slices alternate so every prize label has
+ * strong contrast. Literal colours on purpose: the pop-up sits outside any
+ * page theme, and this is artwork.
  */
 const DARK_INK = '#2a1d14';
 const LIGHT_INK = '#fbf6ee';
 const RIM_BASE = '#2a1d14';
 const SEGMENT_COLOURS = [
-  { fill: '#f5ebdd', ink: DARK_INK }, // cream
-  { fill: '#2a1d14', ink: LIGHT_INK }, // espresso
-  { fill: '#e0cbad', ink: DARK_INK }, // sand
-  { fill: '#8f5322', ink: LIGHT_INK }, // deep amber
+  { fill: '#f3d5c6', ink: DARK_INK }, // blush
+  { fill: '#6b3553', ink: LIGHT_INK }, // plum
+  { fill: '#dba644', ink: DARK_INK }, // mustard
+  { fill: '#a94a28', ink: LIGHT_INK }, // terracotta
   { fill: 'url(#spin-wheel-gold)', ink: DARK_INK }, // gold, the winning slice
-  { fill: '#6b4f37', ink: LIGHT_INK }, // walnut
-  { fill: '#fbf6ee', ink: DARK_INK }, // pearl
-  { fill: '#4a3a2e', ink: LIGHT_INK }, // dark walnut
+  { fill: '#7a2e3b', ink: LIGHT_INK }, // wine
+  { fill: '#e4aaa0', ink: DARK_INK }, // dusty rose
+  { fill: '#5a3a2e', ink: LIGHT_INK }, // cocoa
 ];
 
 /** @param {number} angleDeg clockwise from 12 o'clock */

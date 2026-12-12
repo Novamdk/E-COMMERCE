@@ -17,6 +17,7 @@ const P = {
   colorShampoo: '1773',
   mask: '28',
   regrowth: '29',
+  hairSet: '9001',
   skinSet: '5091',
   darkSpot: '1958',
   collagen: '1550',
@@ -67,10 +68,10 @@ export const QUIZZES = {
     ],
     recommend(answers, products) {
       const byLove = {
-        hair: [P.shampooConditioner, P.mask, P.shampoo],
+        hair: [P.hairSet, P.shampooConditioner, P.mask, P.shampoo],
         skin: [P.skinSet, P.darkSpot, P.collagen],
         eyes: [P.lash, P.eyeLift, P.skinSet],
-        pampering: [P.skinSet, P.footPeel, P.mask],
+        pampering: [P.skinSet, P.hairSet, P.footPeel, P.mask],
       };
       const limit = PRICE_LIMITS[answers.budget] ?? Infinity;
       const price = new Map(products.map((product) => [product.id, product.price]));

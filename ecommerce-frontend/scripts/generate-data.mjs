@@ -379,15 +379,18 @@ const products = rawProducts
 
 /**
  * Packages John asked for on Dec 11 that the old site never sold, so they have
- * no WooCommerce source. price is null until the owner sets it: the shop shows
- * "Price coming soon", they cannot be added to the bag, and the server refuses
- * them at checkout. Set price (in cents) here when it is decided. No "value"
- * price or savings tag until the owner can show a real past price.
+ * no WooCommerce source. Prices (cents) set Dec 12 from the owner's wholesale
+ * costs (shampoo $5.50, hair mask $5.50, color shampoo $6.50; conditioner
+ * assumed the same as shampoo) and the shop's own single-item prices, so each
+ * sells below buying the items one by one. A null price shows "Price coming
+ * soon" and blocks checkout. No "value" price or savings tag until the owner
+ * can show a real past price.
  */
 const NEW_PACKAGES = [
   {
     id: '9001',
     slug: 'argan-repair-package',
+    price: 5995, // cost about $16.50; $76.90 bought separately
     title: 'Argan Repair Package',
     subtitle: 'Shampoo, conditioner & hair mask',
     description:
@@ -401,6 +404,7 @@ const NEW_PACKAGES = [
   {
     id: '9002',
     slug: 'argan-color-package',
+    price: 6495, // cost about $17.50; $79.90 bought separately
     title: 'Argan Color Package',
     subtitle: 'Shampoo, conditioner & color shampoo',
     description:
@@ -415,7 +419,7 @@ const NEW_PACKAGES = [
 for (const { colors, ...p } of NEW_PACKAGES) {
   products.push({
     ...p,
-    price: null,
+    price: p.price ?? null,
     compareAtPrice: null,
     ...reviewStats(p.id),
     stock: 20,
