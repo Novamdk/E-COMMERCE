@@ -144,7 +144,7 @@ export default function ProductDetailPage() {
       <ShopTheLook products={catalog.data ?? []} />
 
       <Container width="wide" className="pb-20">
-        <ProductReviews productId={product.id} />
+        <ProductReviews productId={product.id} products={catalog.data ?? []} />
         <RelatedProducts slug={product.slug} />
       </Container>
     </>

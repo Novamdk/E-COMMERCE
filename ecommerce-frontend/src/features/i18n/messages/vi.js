@@ -129,6 +129,8 @@ export const vi = {
     reviewsCount: '{count} đánh giá',
     reviewsSource:
       'Đánh giá được chuyển từ trang web cũ của chúng tôi, giữ nguyên lời của từng khách hàng.',
+    reviewsShared: 'Bao gồm cả đánh giá về cùng sản phẩm được bán ở mục khác, có ghi rõ.',
+    reviewOf: 'Đánh giá cho',
     reviewVerified: 'Người mua đã xác minh',
     reviewsMore: 'Xem thêm đánh giá',
     reviewsRated: 'Được đánh giá {rating} trên 5',

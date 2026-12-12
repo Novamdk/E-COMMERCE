@@ -129,6 +129,9 @@ export const es = {
     reviewsCount: '{count} reseñas',
     reviewsSource:
       'Reseñas trasladadas de nuestro sitio web anterior, con las palabras originales de cada cliente.',
+    reviewsShared:
+      'Se incluyen, indicadas, las reseñas de los mismos productos vendidos en otras fichas.',
+    reviewOf: 'Reseña de',
     reviewVerified: 'Comprador verificado',
     reviewsMore: 'Ver más reseñas',
     reviewsRated: 'Valoración de {rating} sobre 5',
